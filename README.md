@@ -106,6 +106,8 @@ npm run check:live-routes
 npm run check:claims
 npm run check:a11y
 npm run build
+npm run build:worker
+npm run check:worker
 npm run qa
 npm run images:generated
 npm run images:brand
@@ -113,6 +115,11 @@ npm run images:brand
 
 `npm run qa` runs type checking, linting, all tests, route validation, claim checks,
 and a production build.
+
+`npm run build:worker` adapts the Next.js build for the connected Sites/Cloudflare
+Workers runtime. On native Windows, the documented deployment path uses a completed
+Next.js build followed by `npm run build:worker:skip-next -- --noMinify`; validate the
+resulting worker with `npm run check:worker`.
 
 `check:live-routes` and `check:a11y` require a running production or development
 server. The accessibility script audits the homepage, Registry, waitlist, Passport,

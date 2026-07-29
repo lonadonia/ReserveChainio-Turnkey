@@ -17,9 +17,11 @@
 | Type checking | Pass | `npm run typecheck`, TypeScript no-emit |
 | Linting | Pass | `npm run lint`, zero-warning policy |
 | Unit/integration tests | Pass | 3 test files, 28 tests |
+| Dependency audit | Pass | `npm audit`: zero known vulnerabilities |
 | Route validation | Pass | 51 PDF assignments, 56 total page definitions, 203 internal literal links |
 | Claim/disclosure validation | Pass | 67 TS/TSX source files scanned; one canonical disclosure; blocked patterns absent |
 | Production build | Pass | Next.js build completes with 62 static pages plus dynamic API/server routes |
+| Workers runtime preview | Pass | OpenNext health, homepage, and Registry return HTTP 200 |
 | Live route crawl | Pass | 60 public, preview, Registry, Passport, sitemap, and robots endpoints returned substantive HTTP 200 responses |
 | Responsive DOM audit | Pass | 1440, 1280, 1024, 768, 430, 390, and 360 px; zero horizontal overflow |
 | Accessibility | Pass | axe-core WCAG 2 A/AA and 2.1 A/AA: zero serious/critical violations on five representative priority routes |

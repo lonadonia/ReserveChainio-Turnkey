@@ -10,7 +10,8 @@ tokenization or participation layer.
 The project includes all 51 authoritative page assignments, an additive public Asset
 Registry, two illustrative Registry details, two Digital Asset Passports, a noindex
 CMS workflow, maintenance and error states, functional forms, optimized original
-imagery, restored brand assets, automated QA, and deployment documentation.
+imagery, restored brand assets, automated QA, a validated OpenNext worker, and
+deployment documentation.
 
 No token is offered or sold. Technical facts, providers, reserve totals, token
 parameters, live transactions, and redemption remain pending or inactive.
@@ -436,6 +437,10 @@ See `QA_REPORT.md`.
 ## Final build and deployment
 
 Final local build result: **Pass**
+
+OpenNext Workers-runtime smoke test: **Pass**
+
+Dependency audit: **Pass — zero known vulnerabilities**
 
 Hosted preview URL: **Pending deployment**
 

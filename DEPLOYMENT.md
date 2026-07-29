@@ -4,9 +4,10 @@
 
 Hosted preview URL: **Pending**
 
-The project builds as a Next.js 16 standalone application and is compatible with
-Vercel. It can also run in a Node.js 22 container or server, but the demo persistence
-limitations remain the same.
+The project builds as a Next.js 16 standalone application, a Cloudflare-compatible
+OpenNext worker for connected Sites hosting, and a Vercel-compatible application. It
+can also run in a Node.js 22 container or server, but the demo persistence limitations
+remain the same.
 
 This document distinguishes a disposable working-draft preview from a production
 RWA platform. The current repository is ready for preview deployment after the final
@@ -52,6 +53,30 @@ Then verify:
 - forms write only to the intended demo directory; and
 - transactional controls remain inactive.
 
+## Connected Sites preview deployment
+
+The repository is connected through `.openai/hosting.json`. The hosted draft uses a
+saved, source-pinned Sites version and an owner-only production preview.
+
+1. Install the locked dependencies with `npm ci`.
+2. Run `npm run qa`.
+3. Build the OpenNext artifact with `npm run build:worker`. On native Windows, where
+   OpenNext warns that minification can be unreliable, run a successful
+   `npm run build` followed by
+   `npm run build:worker:skip-next -- --noMinify`.
+4. Run `npm run check:worker`; health, homepage, and Registry must return HTTP 200 in
+   the local Workers runtime.
+5. Package the complete contents of `.open-next` at archive root and include
+   `.openai/hosting.json`. The archive must expose `worker.js`, `assets/`,
+   `server-functions/`, and the hosting metadata without an enclosing project folder.
+6. Push the exact source commit, save a Sites version against that commit and archive,
+   configure the canonical origin and rate-limit salt, then deploy only the saved
+   version.
+
+The OpenNext and Wrangler packages are build-only dependencies. `npm audit` reports
+zero known vulnerabilities for the committed dependency graph at the time of this
+working draft.
+
 ## Vercel preview deployment
 
 1. Import the repository into Vercel.
@@ -67,10 +92,11 @@ Then verify:
 9. Keep safety-critical functionality disabled.
 10. Deploy, then complete the hosted verification checklist below.
 
-Vercel's writable filesystem is ephemeral. Waitlist entries, contact enquiries, and
-admin workflow events can disappear between invocations or deployments. A Vercel
-preview using this adapter is suitable only for non-sensitive, disposable
-demonstration data.
+Serverless writable filesystems are ephemeral. On Cloudflare Workers, `/tmp` is
+request-scoped; on Vercel it is invocation/deployment-scoped. Waitlist entries,
+contact enquiries, and admin workflow events can therefore disappear. Hosted previews
+using this adapter are suitable only for non-sensitive, disposable demonstration
+data.
 
 Do not collect real participant or enterprise personal data until the durable
 production persistence and privacy controls are implemented.

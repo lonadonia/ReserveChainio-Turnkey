@@ -195,10 +195,11 @@ production enforcement.
 - a test-only replacement helper is not exposed through an API; and
 - operations share a process-local queue for the admin workflow.
 
-Local files are durable only for the local machine. On Vercel, fallback storage is
-under `/tmp/reservechain-preview` and is ephemeral. Production must use a durable,
-encrypted store with transactions, backups, retention, access logs, subject-rights
-workflows, and disaster recovery.
+Local files are durable only for the local machine. Hosted preview adapters use
+ephemeral `/tmp/reservechain-preview`; Cloudflare Workers scope that storage to a
+request and Vercel does not guarantee it across invocations or deployments.
+Production must use a durable, encrypted store with transactions, backups, retention,
+access logs, subject-rights workflows, and disaster recovery.
 
 ## Admin vertical slice
 
