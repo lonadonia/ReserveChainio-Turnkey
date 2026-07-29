@@ -1,0 +1,50 @@
+# dependencies
+/node_modules
+
+# Next.js
+/.next
+/out
+
+# production
+/build
+
+# local data and logs
+/.data
+*.log
+
+# environment
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# testing
+/coverage
+*.tsbuildinfo
+__pycache__/
+*.pyc
+
+# system/editor
+.DS_Store
+Thumbs.db
+.idea
+.vscode
+
+# local deployment files
+.vercel
+
+# source-package metadata already preserved under references
+references/reservechain-pages/__MACOSX/
+
+# Local source/reference packages are retained in the workspace but are not
+# needed by the hosted runtime.
+/ReserveChain Website.zip
+/ReserveChain_Website_Developer_Instructions.pdf
+/references/reservechain-pages/
+/references/pdf-cover-page.png
+/references/pdf-logo-source.jpeg
+/source-assets/
+
+# High-resolution generated PNG masters stay local; deployed pages use the
+# optimized AVIF/WebP derivatives.
+/public/images/generated/**/*.png
