@@ -7,7 +7,7 @@
 - Automated suite: passing
 - Production build: passing
 - Browser visual QA: completed locally at the required width matrix
-- Final hosted smoke test: pending deployment
+- Hosted deployment: succeeded behind verified owner-only access
 - Production go-live approval: not granted
 
 ## Automated results
@@ -144,8 +144,9 @@ Pending:
 
 ## Manual and browser review matrix
 
-Local browser checks are complete for the working draft. Hosted-origin checks remain
-pending deployment.
+Local browser checks are complete for the working draft. The Sites deployment
+succeeded; unauthenticated requests correctly receive HTTP 401 from its owner-only
+access layer. Application-origin crawling remains an authenticated follow-up.
 
 | Area | Status | Required final check |
 |---|---|---|
@@ -157,12 +158,12 @@ pending deployment.
 | Contrast | Pass locally | axe WCAG A/AA route set; final human high-zoom check remains recommended |
 | Reduced motion | Pass by code review | global `prefers-reduced-motion` override |
 | Browser console | Pass locally | no runtime/console errors in audited route set |
-| Network/API | Pass locally; hosted pending | safe responses, health, same-origin, limits and headers |
-| Forms | Pass locally; hosted pending | waitlist/contact receipt, acknowledgement and persistence |
-| SEO | Pending hosted | canonical origin, sitemap, robots, OG fetch, noindex |
-| Security headers | Pending hosted | CSP/HSTS/frame/MIME/referrer/permissions at edge |
-| Passport QR | Pending hosted | correct HTTPS canonical target |
-| Broken links | Pass locally; hosted crawl pending | 203 literals plus 60 live endpoints |
+| Network/API | Pass locally; protected deployment succeeded | safe responses, health, same-origin, limits and headers |
+| Forms | Pass locally; authenticated hosted follow-up | waitlist/contact receipt, acknowledgement and persistence |
+| SEO | Canonical origin configured; authenticated follow-up | sitemap, robots, OG fetch, noindex |
+| Security headers | Pass locally; access layer verified | CSP/HSTS/frame/MIME/referrer/permissions after sign-in |
+| Passport QR | Canonical HTTPS origin configured | authenticated visual confirmation |
+| Broken links | Pass locally; authenticated crawl follow-up | 203 literals plus 60 live endpoints |
 
 ## Claims and status review
 

@@ -232,4 +232,6 @@ durable encrypted persistence, secure file storage and malware scanning,
 distributed rate limiting, monitoring, incident response, external security and
 accessibility reviews, approved legal translations, and final counsel approval.
 
-Hosted preview URL: **Pending deployment**.
+Hosted owner-only preview:
+[reservechain-institutional-preview.khalidaaahaz.chatgpt.site](https://reservechain-institutional-preview.khalidaaahaz.chatgpt.site).
+Sign in with the authorized ChatGPT workspace account to view it.

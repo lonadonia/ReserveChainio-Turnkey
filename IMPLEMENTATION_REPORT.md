@@ -16,7 +16,8 @@ deployment documentation.
 No token is offered or sold. Technical facts, providers, reserve totals, token
 parameters, live transactions, and redemption remain pending or inactive.
 
-Hosted preview URL: **Pending final Sites deployment**
+Hosted owner-only preview:
+[reservechain-institutional-preview.khalidaaahaz.chatgpt.site](https://reservechain-institutional-preview.khalidaaahaz.chatgpt.site)
 
 ## Files reviewed
 
@@ -408,8 +409,10 @@ See `QA_REPORT.md`.
 - Portal holdings, transactions, and redemption execution are disabled.
 - English is complete; Spanish and Italian are architectural fallbacks and legal
   translations are not approved.
-- Manual browser and hosted QA are not final.
-- Hosted preview URL is pending.
+- Local responsive, browser, accessibility, route, form, workflow, and Workers-runtime
+  QA is complete.
+- The protected Sites deployment succeeded. Its sign-in layer correctly returns HTTP
+  401 to unauthenticated requests; an authenticated hosted crawl remains a follow-up.
 
 ## Remaining production dependencies
 
@@ -442,7 +445,8 @@ OpenNext Workers-runtime smoke test: **Pass**
 
 Dependency audit: **Pass — zero known vulnerabilities**
 
-Hosted preview URL: **Pending deployment**
+Hosted owner-only preview:
+[reservechain-institutional-preview.khalidaaahaz.chatgpt.site](https://reservechain-institutional-preview.khalidaaahaz.chatgpt.site)
 
 Deployment steps, environment inventory, hosted verification, limitations, and
 rollback are recorded in `DEPLOYMENT.md`.

@@ -2,7 +2,8 @@
 
 ## Deployment status
 
-Hosted preview URL: **Pending**
+Hosted owner-only preview:
+[reservechain-institutional-preview.khalidaaahaz.chatgpt.site](https://reservechain-institutional-preview.khalidaaahaz.chatgpt.site)
 
 The project builds as a Next.js 16 standalone application, a Cloudflare-compatible
 OpenNext worker for connected Sites hosting, and a Vercel-compatible application. It
@@ -10,9 +11,9 @@ can also run in a Node.js 22 container or server, but the demo persistence limit
 remain the same.
 
 This document distinguishes a disposable working-draft preview from a production
-RWA platform. The current repository is ready for preview deployment after the final
-hosted smoke check; it is not approved for production asset or participant
-operations.
+RWA platform. The current repository is deployed as a protected preview; it is not
+approved for production asset or participant operations. The access layer requires an
+authorized ChatGPT workspace sign-in and correctly rejects unauthenticated requests.
 
 ## Prerequisites
 
