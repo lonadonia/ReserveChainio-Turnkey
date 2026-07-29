@@ -66,10 +66,10 @@ saved, source-pinned Sites version and an owner-only production preview.
    `npm run build:worker:skip-next -- --noMinify`.
 4. Run `npm run check:worker`; health, homepage, and Registry must return HTTP 200 in
    the local Workers runtime.
-5. Package the complete contents of `.open-next` at archive root and include
-   `.openai/hosting.json` plus the root `index.mjs` compatibility entrypoint. The
-   archive must expose `index.mjs`, `worker.js`, `assets/`, `server-functions/`, and
-   the hosting metadata without an enclosing project folder.
+5. Run `npm run bundle:sites`. Package its bundled `worker.js` as root `index.js`,
+   the complete `.open-next/assets` directory as root `assets`, and
+   `.openai/hosting.json`. This keeps the server module graph inside one validated
+   entrypoint and the optimized static assets in their platform binding directory.
 6. Push the exact source commit, save a Sites version against that commit and archive,
    configure the canonical origin and rate-limit salt, then deploy only the saved
    version.

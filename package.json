@@ -11,6 +11,7 @@
     "build": "node node_modules/next/dist/bin/next build",
     "build:worker": "node node_modules/@opennextjs/cloudflare/dist/cli/index.js build",
     "build:worker:skip-next": "node node_modules/@opennextjs/cloudflare/dist/cli/index.js build --skipNextBuild",
+    "bundle:sites": "node node_modules/wrangler/bin/wrangler.js deploy --dry-run --outdir .data/sites-bundle",
     "preview:worker": "node node_modules/@opennextjs/cloudflare/dist/cli/index.js preview",
     "start": "node node_modules/next/dist/bin/next start",
     "lint": "node node_modules/eslint/bin/eslint.js . --max-warnings=0",

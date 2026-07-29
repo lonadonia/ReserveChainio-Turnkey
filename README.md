@@ -107,6 +107,7 @@ npm run check:claims
 npm run check:a11y
 npm run build
 npm run build:worker
+npm run bundle:sites
 npm run check:worker
 npm run qa
 npm run images:generated
@@ -119,7 +120,8 @@ and a production build.
 `npm run build:worker` adapts the Next.js build for the connected Sites/Cloudflare
 Workers runtime. On native Windows, the documented deployment path uses a completed
 Next.js build followed by `npm run build:worker:skip-next -- --noMinify`; validate the
-resulting worker with `npm run check:worker`.
+resulting worker with `npm run check:worker`. `npm run bundle:sites` then creates the
+single-file worker entrypoint used by the immutable Sites archive.
 
 `check:live-routes` and `check:a11y` require a running production or development
 server. The accessibility script audits the homepage, Registry, waitlist, Passport,
