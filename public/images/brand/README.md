@@ -35,8 +35,10 @@ fonts, or trace the raster into altered vector geometry.
 | `reservechain-logo-compact-transparent.{png,webp,svg}` | Source-derived cube and wordmark in a compact horizontal lockup |
 | `reservechain-logo-header-transparent.{png,webp,svg}` | Horizontal cube, wordmark, and exact source tagline |
 | `reservechain-logo-header-{light,dark}.{png,webp}` | Header lockup on controlled light/dark surfaces; the dark version uses the supplied screenshot’s ivory/gold contrast treatment |
+| `reservechain-logo-header-on-dark-transparent.{png,webp,svg}` | Ivory/gold header treatment on true transparency for dark website surfaces; WebP is delivery-sized |
 | `reservechain-logo-footer-transparent.{png,webp,svg}` | Horizontal footer lockup retaining the exact source tagline and source slogan row |
 | `reservechain-logo-footer-dark.{png,webp}` | Footer lockup on deep navy with the screenshot-supported ivory/gold contrast treatment |
+| `reservechain-logo-footer-on-dark-transparent.{png,webp,svg}` | Ivory/gold footer treatment on true transparency for dark website surfaces; WebP is delivery-sized |
 | `reservechain-cube-transparent.{png,webp,svg}` | Detailed cube-only mark on a square transparent canvas |
 | `favicon-16x16.png`, `favicon-32x32.png`, `favicon-48x48.png` | Faithful cube-only browser icons |
 | `apple-touch-icon-180x180.png` | Apple touch icon |

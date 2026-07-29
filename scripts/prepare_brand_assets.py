@@ -464,8 +464,31 @@ def save_raster_wrapper_set(
     stem: str,
     image: Image.Image,
     title: str,
+    *,
+    webp_lossless: bool = True,
+    webp_max_width: int | None = None,
 ) -> list[Path]:
-    paths = save_png_webp(stem, image)
+    png_path = OUTPUT_DIR / f"{stem}.png"
+    webp_path = OUTPUT_DIR / f"{stem}.webp"
+    image.save(png_path, format="PNG", optimize=True)
+
+    webp_image = image
+    if webp_max_width and image.width > webp_max_width:
+        webp_height = round(image.height * webp_max_width / image.width)
+        webp_image = resize_rgba(image, (webp_max_width, webp_height))
+
+    if webp_lossless:
+        webp_image.save(
+            webp_path,
+            format="WEBP",
+            lossless=True,
+            quality=100,
+            method=4,
+        )
+    else:
+        webp_image.save(webp_path, format="WEBP", quality=94, method=4)
+
+    paths = [png_path, webp_path]
     svg_path = OUTPUT_DIR / f"{stem}.svg"
     write_svg_wrapper(svg_path, image, title)
     paths.append(svg_path)
@@ -609,6 +632,13 @@ def main() -> None:
         composite_background(dark_header, DARK_BACKGROUND),
         webp_lossless=False,
     )
+    generated += save_raster_wrapper_set(
+        "reservechain-logo-header-on-dark-transparent",
+        dark_header,
+        "ReserveChain.io — The Infrastructure for Real-World Assets",
+        webp_lossless=False,
+        webp_max_width=1200,
+    )
 
     generated += save_raster_wrapper_set(
         "reservechain-logo-footer-transparent",
@@ -619,6 +649,13 @@ def main() -> None:
         "reservechain-logo-footer-dark",
         composite_background(dark_footer, DARK_BACKGROUND),
         webp_lossless=False,
+    )
+    generated += save_raster_wrapper_set(
+        "reservechain-logo-footer-on-dark-transparent",
+        dark_footer,
+        "ReserveChain.io — The Infrastructure for Real-World Assets",
+        webp_lossless=False,
+        webp_max_width=1200,
     )
 
     generated += save_raster_wrapper_set(

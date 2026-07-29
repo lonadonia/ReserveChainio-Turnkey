@@ -11,10 +11,10 @@ export function SiteFooter() {
         <div className="site-footer__brand">
           <Link href="/" aria-label="ReserveChain home">
             <img
-              src="/images/brand/reservechain-logo-footer-dark.webp"
+              src="/images/brand/reservechain-logo-header-on-dark-transparent.webp"
               alt="ReserveChain.io"
               width="1200"
-              height="320"
+              height="304"
             />
           </Link>
           <p>

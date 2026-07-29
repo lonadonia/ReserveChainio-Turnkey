@@ -65,10 +65,10 @@ export function SiteHeader() {
         <div className="container site-header__inner">
           <Link className="site-logo" href="/" aria-label="ReserveChain home">
             <img
-              src="/images/brand/reservechain-logo-header-dark.webp"
+              src="/images/brand/reservechain-logo-header-on-dark-transparent.webp"
               alt="ReserveChain.io"
               width="1200"
-              height="260"
+              height="304"
             />
           </Link>
 
@@ -169,10 +169,10 @@ export function SiteHeader() {
       >
         <header className="mobile-nav__header">
           <img
-            src="/images/brand/reservechain-logo-header-dark.webp"
+            src="/images/brand/reservechain-logo-header-on-dark-transparent.webp"
             alt="ReserveChain.io"
             width="1200"
-            height="260"
+            height="304"
           />
           <button
             type="button"

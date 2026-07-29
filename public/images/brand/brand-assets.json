@@ -144,6 +144,31 @@
       "mode": "RGB"
     },
     {
+      "file": "public/images/brand/reservechain-logo-footer-on-dark-transparent.png",
+      "bytes": 1061088,
+      "sha256": "4911d1278a8d395a00f7a02834e0154b2ba02f18299d000eedf4bb24996dd7eb",
+      "dimensions": [
+        2351,
+        681
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "file": "public/images/brand/reservechain-logo-footer-on-dark-transparent.svg",
+      "bytes": 1415147,
+      "sha256": "a266e722e955e5212aadcab6ea65a8f8f44617c86b3cf2602fa469863552e7f3"
+    },
+    {
+      "file": "public/images/brand/reservechain-logo-footer-on-dark-transparent.webp",
+      "bytes": 141158,
+      "sha256": "d9b4477b20aaea53a8524a74097421155f9d9b94342b9925efa1b842aa5b67ec",
+      "dimensions": [
+        1200,
+        348
+      ],
+      "mode": "RGBA"
+    },
+    {
       "file": "public/images/brand/reservechain-logo-footer-transparent.png",
       "bytes": 1047463,
       "sha256": "0014c25b843b675dac2345ab4fed67f4acd88e0d76347f0e11f95702582d4f75",
@@ -272,6 +297,31 @@
         593
       ],
       "mode": "RGB"
+    },
+    {
+      "file": "public/images/brand/reservechain-logo-header-on-dark-transparent.png",
+      "bytes": 814730,
+      "sha256": "de361551d971d2f7fa0933fc3e2660a3906a8c3f13b35e493de099fa893e747c",
+      "dimensions": [
+        2344,
+        593
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "file": "public/images/brand/reservechain-logo-header-on-dark-transparent.svg",
+      "bytes": 1086671,
+      "sha256": "37b17d48011dc56640091317931c07fea82a10fdc5c6337433e2f45987b1218c"
+    },
+    {
+      "file": "public/images/brand/reservechain-logo-header-on-dark-transparent.webp",
+      "bytes": 110130,
+      "sha256": "592dc232c943fd5a34c36364100ba447f77ee7d32dacbc21e666069494b27d38",
+      "dimensions": [
+        1200,
+        304
+      ],
+      "mode": "RGBA"
     },
     {
       "file": "public/images/brand/reservechain-logo-header-transparent.png",

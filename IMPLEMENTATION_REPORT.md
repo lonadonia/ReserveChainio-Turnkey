@@ -258,10 +258,12 @@ The restoration preserves:
 - navy/gold relationship; and
 - source identity.
 
-Thirty-three outputs were prepared under `public/images/brand/`, including full,
+Thirty-eight deployable outputs were prepared under `public/images/brand/`, plus the
+retained source master under `source-assets/brand/`. They include full,
 compact, cube-only, header, footer, dark, light, transparent, favicon, Apple touch,
 and application-icon formats across PNG, WebP, SVG wrappers, and ICO where
-appropriate.
+appropriate. The header and footer also include ivory/gold on-dark treatments
+exported on true transparency, so the website lockups have no rectangular matte.
 
 No alternate brand mark was invented.
 

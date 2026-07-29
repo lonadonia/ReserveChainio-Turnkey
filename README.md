@@ -202,7 +202,7 @@ lib/domain/                  TypeScript contracts and Zod schemas
 lib/i18n/                    English source and ES/IT fallback architecture
 lib/server/                  Persistence, API security, rate limits, workflow
 lib/workflow/                Admin workflow API contracts
-public/images/brand/         33 prepared brand outputs
+public/images/brand/         38 generated brand assets plus manifest/readme
 public/images/generated/     20 masters and optimized responsive derivatives
 source-assets/               High-resolution generation and brand sources
 references/                  Source audit, inventory, blueprint, and extracted pages

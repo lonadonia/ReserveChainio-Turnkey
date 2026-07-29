@@ -149,7 +149,8 @@ Completed:
 - 100 WebP and 100 AVIF derivatives present;
 - original, wide, card, square, and mobile variants generated;
 - generated files are documented in `IMAGE_GENERATION_LOG.md`;
-- 33 brand outputs prepared;
+- 38 public brand outputs plus the retained source master, including transparent
+  on-dark header/footer lockups;
 - logo source fidelity and representative header/footer/icon outputs checked; and
 - representative generated crops visually spot-checked.
 
