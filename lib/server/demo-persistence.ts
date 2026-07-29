@@ -30,9 +30,14 @@ export function getDemoDataLocation(): {
   directory: string;
   persistence: "local" | "ephemeral";
 } {
+  const configuredMode = process.env.DEMO_PERSISTENCE_MODE?.trim();
+
   return {
     directory: configuredDataRoot(),
-    persistence: process.env.VERCEL === "1" ? "ephemeral" : "local",
+    persistence:
+      process.env.VERCEL === "1" || configuredMode === "ephemeral"
+        ? "ephemeral"
+        : "local",
   };
 }
 

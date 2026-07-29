@@ -147,7 +147,7 @@ empty.
 | `/registry` | functional search/filter Registry with desktop table and mobile records |
 | `/registry/assets/[assetId]` | canonical Copper/Nickel detail, evidence history, documents, reserve and Passport links |
 | `/passports/[passportId]` | full illustrative DAP, sections, QR, history, JSON action |
-| `/admin` | noindex CMS topology and interactive Draft-to-publication vertical slice |
+| `/admin` | noindex CMS topology and interactive Draft-to-publication vertical slice, with server-validated request-scoped continuity for stateless preview hosting |
 | `/maintenance` | explicit prelaunch/maintenance state |
 | `not-found`, `error`, `global-error`, `loading` | polished system states |
 
@@ -345,6 +345,23 @@ See `IMAGE_GENERATION_LOG.md` and
 - restart without deleting prior history
 - validate legal transitions
 - append and verify SHA-256 hash-chained events
+- carry the complete illustrative audit history between requests when preview-local
+  filesystem state is unavailable
+- revalidate carried event hashes, event identities, workflow and record versions,
+  actor roles, transition order, demo-publication scope, and illustrative evidence
+  state on the server
+- reject modified, divergent, or illegally sequenced carried histories
+
+The exact request-scoped
+`Restart -> Attach -> Submit -> Approve -> Publish` sequence passes locally while
+the local workflow store is reset before every action. A separate regression alters
+a hashed event payload and confirms that the server rejects it with
+`WorkflowIntegrityError`.
+
+The carried chain is a preview-continuity mechanism only. It does not establish
+application authentication, trusted actor identity, non-repudiation, durable
+immutability, or an external audit system of record. A production CMS requires
+authenticated server-owned state and durable append-only audit storage.
 
 ### Portals
 
@@ -366,7 +383,8 @@ Implemented:
 - non-specific error responses;
 - noindex internal surfaces;
 - locked safety-critical features; and
-- append-only/hash-chained demo audit events.
+- append-only/hash-chained demo audit events; and
+- complete server-side validation of any request-carried preview history.
 
 Prepared, not production-deployed:
 
@@ -382,25 +400,41 @@ Current automated result:
 
 - type check: pass;
 - lint: pass;
-- 3 test files / 28 tests: pass;
+- 3 test files / 32 tests: pass;
 - route check: pass, 51 assignments / 56 definitions / 203 literal links;
 - claim check: pass across 67 TS/TSX source files;
 - production build: pass;
 - build output: 62 static pages plus dynamic APIs/server routes.
 
-Browser visual QA is in progress. Final responsive, keyboard, accessibility,
-console, header, QR, form, and metadata checks remain pending on the hosted origin.
-See `QA_REPORT.md`.
+Additional verified evidence:
+
+- local responsive, keyboard/focus, accessibility, runtime-console, form, workflow,
+  and Workers-runtime checks pass;
+- a previous owner-authenticated hosted crawl passed 60/60 substantive endpoints;
+- the hosted crawl confirmed canonical metadata, robots, sitemap, security headers,
+  owner-only access, and neutral waitlist/contact receipts;
+- the prior hosted admin sequence failed because request-scoped filesystem state did
+  not preserve its chain between actions;
+- that failure motivated the stateless carried-chain implementation; and
+- the exact carried workflow and tamper-rejection regressions pass locally; and
+- the final owner-authenticated hosted sequence reached Published with six
+  structurally linked events and the evidence state still Illustrative.
+
+The revised admin sequence is **Pass** on the final protected hosted runtime. See
+`QA_REPORT.md`.
 
 ## Known limitations
 
 - The canonical asset records are illustrative TypeScript seed data.
 - The JSONL store is local or ephemeral and not suitable for production personal
   data.
-- The admin workflow is browser-accessible and has no production identity/session
-  layer.
-- The hash chain is tamper-evident demonstration logic, not immutable external
-  attestation.
+- The hosting deployment is owner-only, but the admin workflow has no
+  application-level production identity/session or authorization layer.
+- The hash chain and request-carried history demonstrate structural consistency,
+  not trusted provenance, durable storage, or externally immutable attestation.
+- A carried chain provides continuity across stateless preview requests only. The
+  server validates it completely, but the browser remains its transport and it is
+  not a trusted system of record.
 - No real document upload occurs.
 - No external laboratory, custody, insurance, valuation, attestation, KYC/KYB,
   sanctions, ledger, payment, notification, or logistics provider is integrated.
@@ -411,8 +445,10 @@ See `QA_REPORT.md`.
   translations are not approved.
 - Local responsive, browser, accessibility, route, form, workflow, and Workers-runtime
   QA is complete.
-- The protected Sites deployment succeeded. Its sign-in layer correctly returns HTTP
-  401 to unauthenticated requests; an authenticated hosted crawl remains a follow-up.
+- The protected Sites deployment and owner-authenticated 60/60 crawl succeeded,
+  including waitlist/contact, canonical, robots, sitemap, and security-header checks.
+- The prior live admin continuity failure was addressed with explicitly ephemeral,
+  request-carried history; the revised sequence passes on the protected host.
 
 ## Remaining production dependencies
 
@@ -447,6 +483,14 @@ Dependency audit: **Pass — zero known vulnerabilities**
 
 Hosted owner-only preview:
 [reservechain-institutional-preview.khalidaaahaz.chatgpt.site](https://reservechain-institutional-preview.khalidaaahaz.chatgpt.site)
+
+Previous owner-authenticated hosted crawl: **Pass — 60/60 substantive endpoints**
+
+Hosted waitlist/contact neutral receipts: **Pass**
+
+Revised hosted admin
+`Restart -> Attach -> Submit -> Approve -> Publish` sequence:
+**Pass — Published, six structurally linked events, evidence still Illustrative**
 
 Deployment steps, environment inventory, hosted verification, limitations, and
 rollback are recorded in `DEPLOYMENT.md`.

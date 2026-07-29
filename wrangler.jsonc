@@ -8,6 +8,9 @@
     "binding": "ASSETS",
     "directory": ".open-next/assets"
   },
+  "vars": {
+    "DEMO_PERSISTENCE_MODE": "ephemeral"
+  },
   "observability": {
     "enabled": true
   }

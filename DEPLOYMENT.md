@@ -65,8 +65,9 @@ saved, source-pinned Sites version and an owner-only production preview.
    OpenNext warns that minification can be unreliable, run a successful
    `npm run build` followed by
    `npm run build:worker:skip-next -- --noMinify`.
-4. Run `npm run check:worker`; health, homepage, and Registry must return HTTP 200 in
-   the local Workers runtime.
+4. Run `npm run check:worker`; health, homepage, Registry, admin API, and the
+   six-event illustrative publication workflow must pass in the local Workers
+   runtime.
 5. Run `npm run bundle:sites`. Package its bundled `worker.js` as root `index.js`,
    the complete `.open-next/assets` directory as root `assets`, and
    `.openai/hosting.json`. This keeps the server module graph inside one validated
@@ -111,6 +112,7 @@ production persistence and privacy controls are implemented.
 |---|---|---|---|
 | `NEXT_PUBLIC_SITE_URL` | Public/build output | Canonical URLs, sitemap, Open Graph, and Passport QR origin | Set to exact hosted HTTPS origin |
 | `DEMO_DATA_PATH` | Server only | Parent directory for JSONL demo files | Local only; omit on Vercel |
+| `DEMO_PERSISTENCE_MODE` | Server only | Selects local or request-scoped preview continuity behavior | `local` by default; set `ephemeral` only on serverless preview hosts |
 | `RATE_LIMIT_SALT` | Server secret | Salts hashed request fingerprints | Set to a random secret |
 | `NODE_ENV` | Runtime supplied | Development/production behavior and CSP | Do not override manually |
 | `VERCEL` | Platform supplied | Selects ephemeral preview path | Supplied by Vercel |
@@ -170,7 +172,7 @@ The QA chain includes:
 
 1. TypeScript type checking
 2. ESLint with zero warnings
-3. 28 Vitest tests
+3. 32 Vitest tests
 4. 51-assignment route and internal-link validation
 5. unsafe-claim and disclosure consistency checks
 6. production build

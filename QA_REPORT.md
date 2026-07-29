@@ -7,7 +7,8 @@
 - Automated suite: passing
 - Production build: passing
 - Browser visual QA: completed locally at the required width matrix
-- Hosted deployment: succeeded behind verified owner-only access
+- Hosted deployment: authenticated crawl and final admin continuity sequence passed
+  behind verified owner-only access
 - Production go-live approval: not granted
 
 ## Automated results
@@ -16,20 +17,23 @@
 |---|---|---|
 | Type checking | Pass | `npm run typecheck`, TypeScript no-emit |
 | Linting | Pass | `npm run lint`, zero-warning policy |
-| Unit/integration tests | Pass | 3 test files, 28 tests |
+| Unit/integration tests | Pass | 3 test files, 32 tests |
 | Dependency audit | Pass | `npm audit`: zero known vulnerabilities |
 | Route validation | Pass | 51 PDF assignments, 56 total page definitions, 203 internal literal links |
 | Claim/disclosure validation | Pass | 67 TS/TSX source files scanned; one canonical disclosure; blocked patterns absent |
 | Production build | Pass | Next.js build completes with 62 static pages plus dynamic API/server routes |
-| Workers runtime preview | Pass | OpenNext health, homepage, and Registry return HTTP 200 |
-| Live route crawl | Pass | 60 public, preview, Registry, Passport, sitemap, and robots endpoints returned substantive HTTP 200 responses |
+| Workers runtime preview | Pass | OpenNext health, homepage, Registry, admin API, and six-event publication workflow passed |
+| Previous authenticated hosted crawl | Pass | 60/60 substantive public, preview, Registry, Passport, sitemap, robots, and supporting endpoints passed behind owner-only access |
+| Hosted access control | Pass | owner-only access was enforced; unauthenticated requests were rejected by the hosting layer |
 | Responsive DOM audit | Pass | 1440, 1280, 1024, 768, 430, 390, and 360 px; zero horizontal overflow |
 | Accessibility | Pass | axe-core WCAG 2 A/AA and 2.1 A/AA: zero serious/critical violations on five representative priority routes |
 | Runtime console | Pass | no uncaught runtime or browser-log errors during the accessibility route set |
-| Form/API smoke | Pass | waitlist and contact returned compliant neutral receipts; admin completed five hash-valid events |
+| Hosted waitlist/contact smoke | Pass | both forms returned their compliant neutral receipts during the authenticated hosted crawl |
+| Request-scoped admin continuity | Pass locally and hosted | exact Restart -> Attach -> Submit -> Approve -> Publish sequence passed while storage was request-scoped |
+| Carried-chain tamper rejection | Pass locally | a carried event with a modified hashed payload was rejected with `WorkflowIntegrityError` |
 | Local security headers | Pass | CSP, HSTS, frame, MIME, referrer, and permissions policies present |
 
-The complete command is:
+The complete automated command is:
 
 ```bash
 npm run qa
@@ -89,7 +93,20 @@ Automated tests cover:
 - evidence remaining illustrative after publication;
 - append-only event behavior;
 - SHA-256 hash-chain verification; and
-- restart without deleting prior audit history.
+- restart without deleting prior audit history;
+- the exact request-scoped
+  `Restart -> Attach -> Submit -> Approve -> Publish` sequence when preview-local
+  storage resets between every request;
+- reconstruction from the complete carried audit history;
+- server-side validation of event hashes, identities, workflow and record-version
+  continuity, actor roles, legal state transitions, demo-publication scope, and the
+  invariant that evidence remains illustrative; and
+- rejection of a carried event whose hashed payload was altered.
+
+The carried audit history exists only to preserve continuity in a stateless preview
+runtime. It is fully revalidated by the server on every action, but it is still
+client-carried preview state. It does not provide application authentication,
+non-repudiation, durable storage, or immutable external audit evidence.
 
 ### Route and claim scripts
 
@@ -144,9 +161,16 @@ Pending:
 
 ## Manual and browser review matrix
 
-Local browser checks are complete for the working draft. The Sites deployment
-succeeded; unauthenticated requests correctly receive HTTP 401 from its owner-only
-access layer. Application-origin crawling remains an authenticated follow-up.
+Local browser checks are complete for the working draft. The final authenticated
+Sites crawl passed all 60/60 substantive endpoints, including canonical metadata,
+robots, sitemap, security headers, Registry and Passport routes, and the neutral
+waitlist/contact receipts. Owner-only access was also verified.
+
+The prior live admin sequence exposed request-scoped filesystem continuity as a
+deployment issue. That failure motivated the stateless carried-chain revision. Its
+exact sequence and tamper rejection pass locally. After redeployment, the owner-
+authenticated hosted flow also reached Published with the six-event chain remaining
+internally consistent and evidence fixed to Illustrative.
 
 | Area | Status | Required final check |
 |---|---|---|
@@ -158,12 +182,13 @@ access layer. Application-origin crawling remains an authenticated follow-up.
 | Contrast | Pass locally | axe WCAG A/AA route set; final human high-zoom check remains recommended |
 | Reduced motion | Pass by code review | global `prefers-reduced-motion` override |
 | Browser console | Pass locally | no runtime/console errors in audited route set |
-| Network/API | Pass locally; protected deployment succeeded | safe responses, health, same-origin, limits and headers |
-| Forms | Pass locally; authenticated hosted follow-up | waitlist/contact receipt, acknowledgement and persistence |
-| SEO | Canonical origin configured; authenticated follow-up | sitemap, robots, OG fetch, noindex |
-| Security headers | Pass locally; access layer verified | CSP/HSTS/frame/MIME/referrer/permissions after sign-in |
+| Network/API | Pass locally and hosted | health, safe mutations, forms, and revised admin POST continuity verified |
+| Forms | Pass locally and on authenticated host | waitlist/contact returned compliant neutral receipts |
+| SEO | Pass on previous authenticated host | canonical, sitemap, robots, OG/noindex behavior covered by hosted evidence |
+| Security headers | Pass locally and on previous authenticated host | CSP/HSTS/frame/MIME/referrer/permissions verified after sign-in |
 | Passport QR | Canonical HTTPS origin configured | authenticated visual confirmation |
-| Broken links | Pass locally; authenticated crawl follow-up | 203 literals plus 60 live endpoints |
+| Broken links | Pass | 203 literal links plus previous authenticated 60/60 substantive endpoint crawl |
+| Admin vertical slice | Pass locally and hosted | Restart -> Attach -> Submit -> Approve -> Publish returned Published with six structurally linked events |
 
 ## Claims and status review
 
@@ -180,8 +205,9 @@ Current automated and code review found:
 - demo records retain the illustrative state after publication; and
 - the mandatory disclosure remains centralized.
 
-A final human, page-by-page claims review is required after deployment because
-automated pattern matching cannot evaluate every implication or visual association.
+A final human, page-by-page claims review is still required before a public launch
+because automated pattern matching cannot evaluate every implication or visual
+association.
 
 ## Known QA limitations
 
@@ -189,8 +215,12 @@ automated pattern matching cannot evaluate every implication or visual associati
   malware scanner, notification service, distributed rate limiter, or monitoring
   service exists to integration-test.
 - Local/Vercel JSONL persistence does not test transactional database behavior.
-- The admin demo has no production authentication and must not be evaluated as a
-  secured CMS.
+- The hosting layer is owner-only, but the admin demo itself has no application
+  authentication or production authorization and must not be evaluated as a secured
+  CMS.
+- Request-scoped carried audit history provides preview continuity only. Although
+  every carried chain is server-validated, it is neither durable nor externally
+  immutable and must not be treated as an audit system of record.
 - No external laboratory, custody, insurance, valuation, attestation, ledger, or
   redemption data is available.
 - No approved Spanish or Italian full-content/legal corpus exists.
@@ -199,12 +229,9 @@ automated pattern matching cannot evaluate every implication or visual associati
 
 ## Release disposition
 
-The automated suite supports deployment as a clearly labelled working-draft preview.
-Release remains conditional on:
-
-1. hosted header, metadata, QR, and API checks;
-2. deployed page-by-page claims review; and
-3. confirmation that only disposable demonstration submissions will be used.
+The automated suite and owner-authenticated hosted checks support release as a
+clearly labelled, access-controlled working-draft preview using only disposable
+demonstration submissions.
 
 The application is not cleared for production asset records, live participant data,
 token activity, Proof of Reserves claims, or redemption.

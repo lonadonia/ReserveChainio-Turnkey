@@ -54,6 +54,31 @@ async function waitForPreview() {
   throw new Error(`Wrangler did not become ready.\n${output}`);
 }
 
+async function workflowAction(workflow, action, documentTitle) {
+  const response = await fetch(`${origin}/api/admin/workflow`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Sec-Fetch-Site": "same-origin"
+    },
+    body: JSON.stringify({
+      action,
+      documentTitle,
+      priorEvents: workflow.auditHistory
+    }),
+    signal: AbortSignal.timeout(10_000)
+  });
+  const body = await response.json();
+
+  if (!response.ok || !body.ok) {
+    throw new Error(
+      `Worker workflow action ${action} failed: ${response.status} ${JSON.stringify(body)}.\n${output}`
+    );
+  }
+
+  return body.workflow;
+}
+
 try {
   const health = await waitForPreview();
   const healthBody = await health.text();
@@ -61,15 +86,41 @@ try {
   const registry = await fetch(`${origin}/registry`, {
     signal: AbortSignal.timeout(10_000)
   });
+  const admin = await fetch(`${origin}/api/admin/workflow`, {
+    signal: AbortSignal.timeout(10_000)
+  });
+  const adminBody = await admin.json();
 
-  if (!home.ok || !registry.ok) {
+  if (!home.ok || !registry.ok || !admin.ok || !adminBody.ok) {
     throw new Error(
-      `Worker preview failed: home=${home.status}, registry=${registry.status}.\n${output}`
+      `Worker preview failed: home=${home.status}, registry=${registry.status}, admin=${admin.status}.\n${output}`
+    );
+  }
+
+  let workflow = await workflowAction(adminBody.workflow, "restart");
+  workflow = await workflowAction(
+    workflow,
+    "attach_document",
+    "Illustrative Workers-runtime evidence checklist"
+  );
+  workflow = await workflowAction(workflow, "submit_review");
+  workflow = await workflowAction(workflow, "approve");
+  workflow = await workflowAction(workflow, "publish");
+
+  if (
+    workflow.contentState !== "published" ||
+    workflow.publicationState !== "published" ||
+    workflow.evidenceState !== "illustrative" ||
+    workflow.chainConsistent !== true ||
+    workflow.auditHistory.length !== 6
+  ) {
+    throw new Error(
+      `Worker workflow reached an unexpected state: ${JSON.stringify(workflow)}.\n${output}`
     );
   }
 
   console.log(
-    `Worker preview passed: health=${health.status}, home=${home.status}, registry=${registry.status}, healthBody=${healthBody}`
+    `Worker preview passed: health=${health.status}, home=${home.status}, registry=${registry.status}, admin=${admin.status}, workflow=${workflow.contentState}, auditEvents=${workflow.auditHistory.length}, healthBody=${healthBody}`
   );
 } finally {
   child.kill("SIGTERM");

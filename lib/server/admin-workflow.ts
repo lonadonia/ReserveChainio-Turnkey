@@ -86,6 +86,148 @@ export function verifyAuditChain(events: readonly AuditEvent[]): boolean {
   });
 }
 
+/**
+ * A carried history is only a transport mechanism for this explicitly
+ * illustrative preview. Replaying it must reproduce the same strict workflow
+ * that the server itself emits; publication never upgrades evidence.
+ */
+export function validateCarriedAuditHistory(
+  events: readonly AuditEvent[],
+): true {
+  if (events.length === 0 || !verifyAuditChain(events)) {
+    throw new WorkflowIntegrityError(
+      "The carried preview audit chain failed its integrity check.",
+    );
+  }
+
+  const eventIds = new Set<string>();
+  const workflowIds = new Set<string>();
+  let workflowId: string | null = null;
+  let recordId: string | null = null;
+  let recordVersion = 0;
+  let state: ContentState | null = null;
+  let hasDocument = false;
+
+  for (const event of events) {
+    const nextWorkflowId = eventWorkflowId(event);
+
+    if (
+      eventIds.has(event.id) ||
+      !event.id.startsWith("audit-admin-") ||
+      event.recordType !== RECORD_TYPE ||
+      event.actorUserId !== null ||
+      event.integrityMode !== "hash_chained" ||
+      event.metadata.illustrative !== true ||
+      !nextWorkflowId?.startsWith("workflow-") ||
+      !event.recordId.startsWith("registry-demo-cu-admin-")
+    ) {
+      throw new WorkflowIntegrityError(
+        "The carried preview history contains an invalid event identity.",
+      );
+    }
+    eventIds.add(event.id);
+
+    if (
+      event.metadata.evidenceState !== undefined &&
+      event.metadata.evidenceState !== "illustrative"
+    ) {
+      throw new WorkflowIntegrityError(
+        "The carried preview history attempted to upgrade illustrative evidence.",
+      );
+    }
+
+    if (event.action === "created") {
+      if (
+        event.actorRole !== "asset_operator" ||
+        event.recordVersion !== 1 ||
+        workflowIds.has(nextWorkflowId) ||
+        event.metadata.scope !== "demo_publication" ||
+        event.metadata.to !== "draft" ||
+        (workflowId === null
+          ? event.metadata.from !== null
+          : event.metadata.previousWorkflowId !== workflowId)
+      ) {
+        throw new WorkflowIntegrityError(
+          "The carried preview history contains an invalid workflow genesis event.",
+        );
+      }
+
+      workflowIds.add(nextWorkflowId);
+      workflowId = nextWorkflowId;
+      recordId = event.recordId;
+      recordVersion = 1;
+      state = "draft";
+      hasDocument = false;
+      continue;
+    }
+
+    if (
+      !workflowId ||
+      !recordId ||
+      nextWorkflowId !== workflowId ||
+      event.recordId !== recordId ||
+      event.recordVersion !== recordVersion + 1
+    ) {
+      throw new WorkflowIntegrityError(
+        "The carried preview history contains a broken record-version sequence.",
+      );
+    }
+
+    if (
+      event.action === "document_attached" &&
+      state === "draft" &&
+      !hasDocument &&
+      event.actorRole === "asset_operator" &&
+      typeof event.metadata.documentId === "string" &&
+      typeof event.metadata.documentTitle === "string" &&
+      event.metadata.availability === "pending_upload" &&
+      event.metadata.productionUpload === false
+    ) {
+      hasDocument = true;
+    } else if (
+      event.action === "submitted_for_review" &&
+      state === "draft" &&
+      hasDocument &&
+      event.actorRole === "asset_operator" &&
+      event.metadata.from === "draft" &&
+      event.metadata.to === "under_review" &&
+      event.metadata.scope === "demo_publication"
+    ) {
+      state = "under_review";
+    } else if (
+      event.action === "approved" &&
+      state === "under_review" &&
+      event.actorRole === "reviewer" &&
+      event.metadata.from === "under_review" &&
+      event.metadata.to === "approved" &&
+      event.metadata.scope === "demo_publication" &&
+      event.metadata.evidenceState === "illustrative"
+    ) {
+      state = "approved";
+    } else if (
+      event.action === "published" &&
+      state === "approved" &&
+      event.actorRole === "reviewer" &&
+      event.metadata.from === "approved" &&
+      event.metadata.to === "published" &&
+      event.metadata.scope === "demo_publication" &&
+      event.metadata.evidenceState === "illustrative" &&
+      event.metadata.publicAssetId === CANONICAL_IDS.asset.copper &&
+      event.metadata.publicPassportId === CANONICAL_IDS.passport.copper
+    ) {
+      state = "published";
+    } else {
+      throw new WorkflowIntegrityError(
+        "The carried preview history contains an invalid state transition.",
+      );
+    }
+
+    recordVersion = event.recordVersion;
+  }
+
+  return true;
+}
+
 function queue(): Promise<void> {
   const globalQueue = globalThis as GlobalWithWorkflowQueue;
   return globalQueue[workflowQueueKey] ?? Promise.resolve();
@@ -145,11 +287,7 @@ function availableActions(
 function reduceWorkflow(
   allEvents: readonly AuditEvent[],
 ): AdminWorkflowState {
-  if (!verifyAuditChain(allEvents)) {
-    throw new WorkflowIntegrityError(
-      "The preview audit chain failed its integrity check.",
-    );
-  }
+  validateCarriedAuditHistory(allEvents);
 
   const events = activeWorkflowEvents(allEvents);
   const first = events[0];
@@ -209,10 +347,89 @@ function reduceWorkflow(
     document,
     availableActions: availableActions(contentState, Boolean(document)),
     events,
-    integrityVerified: true,
+    auditHistory: allEvents,
+    chainConsistent: true,
     persistence: getDemoDataLocation().persistence,
     updatedAt: last.occurredAt,
   };
+}
+
+type SelectedHistory = {
+  events: AuditEvent[];
+  appendToLocalStore: boolean;
+};
+
+function historiesMatch(
+  left: readonly AuditEvent[],
+  right: readonly AuditEvent[],
+): boolean {
+  return (
+    left.length === right.length &&
+    left.every((event, index) => event.eventHash === right[index]?.eventHash)
+  );
+}
+
+function isHistoryPrefix(
+  prefix: readonly AuditEvent[],
+  complete: readonly AuditEvent[],
+): boolean {
+  return (
+    prefix.length <= complete.length &&
+    prefix.every(
+      (event, index) => event.eventHash === complete[index]?.eventHash,
+    )
+  );
+}
+
+function selectEventHistory(
+  stored: AuditEvent[],
+  carried: readonly AuditEvent[] | undefined,
+): SelectedHistory {
+  if (!carried) {
+    return { events: stored, appendToLocalStore: true };
+  }
+
+  validateCarriedAuditHistory(carried);
+
+  if (historiesMatch(stored, carried)) {
+    return { events: [...carried], appendToLocalStore: true };
+  }
+
+  // A stale browser must advance from the authoritative local history.
+  if (isHistoryPrefix(carried, stored)) {
+    return { events: stored, appendToLocalStore: true };
+  }
+
+  const isEphemeral =
+    getDemoDataLocation().persistence === "ephemeral";
+
+  /*
+   * Only an explicitly ephemeral adapter may continue from a carried-ahead
+   * chain. A durable adapter must reject divergence rather than silently stop
+   * persisting or accept a client history as authoritative.
+   */
+  if (isEphemeral && isHistoryPrefix(stored, carried)) {
+    return { events: [...carried], appendToLocalStore: false };
+  }
+
+  /*
+   * Cloudflare Workers and similar previews may expose a fresh request-scoped
+   * filesystem. It bootstraps a different one-event genesis on each request.
+   * A fully validated carried chain is therefore authoritative for the demo,
+   * and the unrelated bootstrap file is left untouched.
+   */
+  if (
+    isEphemeral &&
+    stored.length === 1 &&
+    stored[0]?.action === "created" &&
+    stored[0].recordVersion === 1
+  ) {
+    return { events: [...carried], appendToLocalStore: false };
+  }
+
+  throw new WorkflowIntegrityError(
+    "The browser and local preview audit histories have diverged.",
+  );
 }
 
 function newEvent(
@@ -328,7 +545,9 @@ export async function applyAdminWorkflowAction(
   input: AdminWorkflowActionInput,
 ): Promise<AdminWorkflowState> {
   return withinWorkflowLock(async () => {
-    const existing = await ensureWorkflowUnlocked();
+    const stored = await ensureWorkflowUnlocked();
+    const selected = selectEventHistory(stored, input.priorEvents);
+    const existing = selected.events;
     const current = reduceWorkflow(existing);
     assertActionAllowed(current, input.action);
 
@@ -350,7 +569,9 @@ export async function applyAdminWorkflowAction(
           previousWorkflowId: current.workflowId,
         },
       });
-      await appendEvent(created);
+      if (selected.appendToLocalStore) {
+        await appendEvent(created);
+      }
       return reduceWorkflow([...existing, created]);
     }
 
@@ -429,7 +650,9 @@ export async function applyAdminWorkflowAction(
       });
     }
 
-    await appendEvent(event);
+    if (selected.appendToLocalStore) {
+      await appendEvent(event);
+    }
     return reduceWorkflow([...existing, event]);
   });
 }

@@ -39,6 +39,23 @@ Set `DEMO_DATA_PATH` to choose another development directory (the supplied
 On Vercel the adapter falls back to `/tmp/reservechain-preview`; this is
 intentionally ephemeral and is not suitable for production.
 
+Cloudflare Workers and other preview hosts may expose a filesystem that resets
+on every request. Set `DEMO_PERSISTENCE_MODE=ephemeral` only for those hosts.
+For the illustrative CMS only, `AdminWorkflowClient` carries
+the complete prior audit history in each action request. The server accepts it
+only after validating every event schema, SHA-256 payload hash, previous-hash
+link, global sequence, workflow identity, record version, actor role and
+Draft-to-publication transition. A carried event cannot upgrade the evidence
+state from `illustrative`. When a matching local JSONL history exists, normal
+append-only local persistence remains authoritative.
+
+The carried hash chain demonstrates internal structural consistency. Because it
+is client-carried and unkeyed, it does not prove provenance, authentication or
+production immutability. Durable preview storage rejects a carried-ahead chain;
+only the explicitly ephemeral adapter can use this continuity mode. A
+production deployment requires authenticated roles, server-owned durable
+storage and an external tamper-evidence or signing strategy.
+
 Production must replace the adapter with access-controlled durable storage,
 encryption at rest, retention/deletion policies, consent records, monitoring
 and a distributed rate limiter.

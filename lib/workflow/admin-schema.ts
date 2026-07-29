@@ -1,5 +1,8 @@
 import { z } from "zod";
 
+import { auditEventSchema } from "../domain/schemas";
+import type { AuditEvent } from "../domain/types";
+
 export const adminWorkflowActionSchema = z
   .object({
     action: z.enum([
@@ -11,6 +14,7 @@ export const adminWorkflowActionSchema = z
     ]),
     documentTitle: z.string().trim().min(3).max(180).optional(),
     note: z.string().trim().max(500).optional(),
+    priorEvents: z.array(auditEventSchema).min(1).max(40).optional(),
   })
   .superRefine((value, context) => {
     if (
@@ -25,6 +29,13 @@ export const adminWorkflowActionSchema = z
     }
   });
 
-export type AdminWorkflowActionInput = z.output<
+type ParsedAdminWorkflowActionInput = z.output<
   typeof adminWorkflowActionSchema
 >;
+
+export type AdminWorkflowActionInput = Omit<
+  ParsedAdminWorkflowActionInput,
+  "priorEvents"
+> & {
+  priorEvents?: readonly AuditEvent[];
+};

@@ -35,7 +35,12 @@ export type AdminWorkflowState = {
   document: AdminWorkflowDocument | null;
   availableActions: readonly AdminWorkflowAction[];
   events: readonly AuditEvent[];
-  integrityVerified: boolean;
+  /**
+   * Complete hash-chained history carried between requests when preview
+   * hosting exposes only a request-scoped filesystem.
+   */
+  auditHistory: readonly AuditEvent[];
+  chainConsistent: boolean;
   persistence: "local" | "ephemeral";
   updatedAt: string;
 };

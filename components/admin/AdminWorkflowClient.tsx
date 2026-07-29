@@ -108,6 +108,7 @@ export function AdminWorkflowClient({
           action,
           documentTitle:
             action === "attach_document" ? documentTitle : undefined,
+          priorEvents: workflow.auditHistory,
         }),
       });
       const result = (await response.json()) as AdminWorkflowApiResponse;
@@ -200,14 +201,14 @@ export function AdminWorkflowClient({
                 <StatusBadge status={workflow.publicationState} />
               </div>
               <div className="status-row">
-                <span>Audit integrity</span>
+                <span>Audit continuity</span>
                 <StatusBadge
                   status={
-                    workflow.integrityVerified ? "completed" : "suspended"
+                    workflow.chainConsistent ? "completed" : "suspended"
                   }
                   label={
-                    workflow.integrityVerified
-                      ? "Hash chain valid"
+                    workflow.chainConsistent
+                      ? "Chain internally consistent"
                       : "Review required"
                   }
                 />
@@ -483,7 +484,7 @@ export function AdminWorkflowClient({
         <section style={{ marginTop: "2.5rem" }} aria-labelledby="audit-title">
           <div className="section-heading">
             <div>
-              <span className="eyebrow">Tamper-evident history</span>
+              <span className="eyebrow">Structurally linked history</span>
               <h2 id="audit-title">Append-only audit log</h2>
             </div>
             <p>
