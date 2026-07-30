@@ -2,19 +2,15 @@
 /* eslint-disable @next/next/no-img-element -- Brand lockups are pre-sized, pre-optimized WebP assets with no remote loader. */
 
 import Link from "next/link";
-import {
-  Boxes,
-  ChevronDown,
-  ExternalLink,
-  Menu,
-  X,
-} from "lucide-react";
+import { ChevronDown, ExternalLink, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import {
   HEADER_ACTIONS,
   PRIMARY_NAVIGATION,
 } from "@/lib/content/navigation";
+
+import { navigationIcon } from "./navigation-icons";
 
 export function SiteHeader() {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
@@ -99,23 +95,26 @@ export function SiteHeader() {
                       <p>Institutional infrastructure, current state and evidence</p>
                     </header>
                     <div className="mega-menu__grid">
-                      {group.items.map((item) => (
-                        <Link
-                          className="mega-menu__link"
-                          href={item.href}
-                          key={`${group.label}-${item.label}`}
-                          tabIndex={open ? 0 : -1}
-                          onClick={() => setOpenMenu(null)}
-                        >
-                          <span className="mega-menu__icon">
-                            <Boxes aria-hidden="true" />
-                          </span>
-                          <span>
-                            <strong>{item.label}</strong>
-                            <span>{item.description}</span>
-                          </span>
-                        </Link>
-                      ))}
+                      {group.items.map((item) => {
+                        const Icon = navigationIcon(item.href);
+                        return (
+                          <Link
+                            className="mega-menu__link"
+                            href={item.href}
+                            key={`${group.label}-${item.label}`}
+                            tabIndex={open ? 0 : -1}
+                            onClick={() => setOpenMenu(null)}
+                          >
+                            <span className="mega-menu__icon">
+                              <Icon aria-hidden="true" />
+                            </span>
+                            <span>
+                              <strong>{item.label}</strong>
+                              <span>{item.description}</span>
+                            </span>
+                          </Link>
+                        );
+                      })}
                     </div>
                   </section>
                 </div>
