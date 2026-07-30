@@ -3,11 +3,13 @@ import type { Metadata, Viewport } from "next";
 import { PrelaunchBanner } from "@/components/layout/PrelaunchBanner";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { InteractionLayer } from "@/components/system/InteractionLayer";
 import {
   DEFAULT_METADATA,
   buildWebsiteStructuredData,
 } from "@/lib/seo";
 
+import { fontVariables } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -35,7 +37,7 @@ export default function RootLayout({
   const structuredData = buildWebsiteStructuredData();
 
   return (
-    <html lang="en">
+    <html lang="en" className={fontVariables}>
       <body>
         <a className="skip-link" href="#main-content">
           Skip to main content
@@ -44,6 +46,7 @@ export default function RootLayout({
         <SiteHeader />
         <main id="main-content">{children}</main>
         <SiteFooter />
+        <InteractionLayer />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}

@@ -18,7 +18,11 @@ export function Lifecycle({ activeThrough = 4 }: LifecycleProps) {
   return (
     <ol className="lifecycle" aria-label="ReserveChain physical-to-digital lifecycle">
       {TRUST_CHAIN.map((label, index) => (
-        <li className="lifecycle__step" key={label}>
+        <li
+          className="lifecycle__step"
+          data-state={index <= activeThrough ? "represented" : "future"}
+          key={label}
+        >
           <span className="lifecycle__index">{String(index + 1).padStart(2, "0")}</span>
           <h3>{label}</h3>
           <p>

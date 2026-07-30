@@ -47,22 +47,35 @@ The current CSS source of truth is `app/globals.css`.
 | `--positive` | `#68a982` | approved UI state only |
 | `--danger` | `#d86f68` | blocked, suspended, or error |
 | `--border` | `rgba(185, 199, 207, 0.17)` | default rule |
+| `--border-soft` | `rgba(185, 199, 207, 0.1)` | internal divider inside a surface |
 | `--border-strong` | `rgba(213, 173, 98, 0.42)` | selected emphasis |
+| `--surface-raised` | `rgba(13, 29, 39, 0.58)` | panel inside a dashboard |
+| `--sheen` | top-left white gradient | shared 4% surface highlight |
 
 Positive color never converts a pending or illustrative fact into an affirmative
 claim. Components receive the state definition from `lib/config/statuses.ts`.
 
 ### Typography
 
-| Role | Stack |
-|---|---|
-| Display/editorial | Iowan Old Style, Palatino Linotype, Book Antiqua, Palatino, Georgia, serif |
-| Interface/body | Inter, Segoe UI, Roboto, Helvetica, Arial, sans-serif |
-| IDs/data | SFMono-Regular, Consolas, Liberation Mono, monospace |
+| Role | Family | Fallback stack |
+|---|---|---|
+| Display/editorial | Source Serif 4 (variable, optical sizing) | Iowan Old Style, Palatino Linotype, Book Antiqua, Georgia, serif |
+| Interface/body | Inter (variable) | Segoe UI, Roboto, Helvetica, Arial, sans-serif |
+| IDs/data | JetBrains Mono (variable) | SFMono-Regular, Consolas, Liberation Mono, monospace |
 
-Headlines use fluid sizing with bounded maximums. Navigation, tables, forms,
-disclosures, and status labels use the sans-serif stack. Asset IDs and event hashes
-use the monospaced stack. Major information must never depend on tiny type.
+All three families are self-hosted variable fonts loaded through `next/font` in
+`app/fonts.ts`, so there is no third-party request, no layout shift, and no change
+to the `font-src 'self' data:` policy. The documented stacks remain the declared
+fallbacks, so the institutional character survives a font-load failure.
+
+Headlines use fluid sizing with bounded maximums from the `--text-*` scale, and
+each level carries its own leading and tracking. Headings set `text-wrap: balance`
+and body copy sets `text-wrap: pretty`, so ragging is resolved by the browser
+rather than by hand-tuned widths. Navigation, tables, forms, disclosures, and
+status labels use the sans-serif stack against the `--label-*` scale. Asset IDs,
+event hashes, and reserve figures use the monospaced stack, and tabular data sets
+`font-variant-numeric: tabular-nums` so columns align. Major information must
+never depend on tiny type.
 
 ### Shape, spacing, and motion
 
@@ -77,10 +90,39 @@ use the monospaced stack. Major information must never depend on tiny type.
 | `--container-narrow` | `72rem` |
 | `--gutter` | `clamp(1.15rem, 3vw, 3.5rem)` |
 | `--section-space` | `clamp(4.5rem, 8vw, 8.5rem)` |
-| `--transition` | `180ms cubic-bezier(0.2, 0.75, 0.25, 1)` |
+| `--grid-gap` | `clamp(0.9rem, 1.35vw, 1.5rem)` |
+| `--card-pad` | `clamp(1.2rem, 2.1vw, 1.85rem)` |
+| `--dur-fast` / `--dur-base` / `--dur-slow` | `140ms` / `220ms` / `340ms` |
+| `--ease-out` | `cubic-bezier(0.22, 1, 0.36, 1)` |
+| `--ease-entrance` | `cubic-bezier(0.16, 0.84, 0.24, 1)` |
+| `--transition` | `var(--dur-base) var(--ease-out)` |
+
+Elevation is layered rather than a single wide blur: `--shadow-card`,
+`--shadow-lift`, `--shadow-soft`, and `--shadow-overlay` each combine a contact
+shadow with a diffuse one, so a raised surface reads as lifted instead of smudged.
+
+### Sticky geometry
+
+`--banner-h`, `--header-h`, and `--stack-h` are the single source for every offset
+that depends on the fixed chrome. The in-page navigation, the legal sub-navigation,
+and `scroll-padding-top` all derive from them, so an anchor target can never land
+underneath the header. `--header-h` shrinks while the document carries
+`data-scrolled="true"`, which condenses the header on scroll.
+
+### Motion
 
 Motion is limited to short reveals, hover elevation, drawer/menu transitions, and
-controlled diagram emphasis. Reduced-motion preferences disable nonessential motion.
+controlled diagram emphasis.
+
+Structural blocks reveal on scroll through CSS `animation-timeline: view()` behind
+an `@supports` guard. No observer, no layout measurement, and no hydration-time DOM
+mutation is involved; a browser without scroll-driven animation simply renders the
+content in place. Reveals animate `translate` rather than `transform`, so an
+entrance and a hover lift compose instead of overwriting one another.
+
+The reveal block is scoped to `@media screen`, because a printed page has neither
+a scrollport nor elapsed time and would otherwise freeze at the opening frame.
+Reduced-motion preferences disable all nonessential motion.
 
 ## Layout system
 
@@ -104,9 +146,17 @@ Manual review targets are 1440, 1280, 1024, 768, 430, 390, and 360 pixels.
 - `SiteHeader` - brand, desktop mega menu, mobile navigation, and primary CTAs
 - `SiteFooter` - complete information architecture and legal disclosure
 - `Breadcrumbs` - route context for deep evidence pages
+- `InteractionLayer` - flags the scrolled state on the document element only
 
 Desktop and mobile navigation consume the same central navigation record. Information
 is not removed on small screens.
+
+The mega menu is positioned against the header itself rather than against a measured
+offset, so it tracks the header through the scrolled-state height change.
+`components/layout/navigation-icons.ts` resolves a destination-specific icon by
+longest-href-prefix. That mapping is presentation, so it deliberately lives beside
+the header instead of in `lib/content/navigation.ts`, which stays the single source
+of labels, order, and destinations.
 
 ### Content and status
 
