@@ -107,6 +107,9 @@ export type PageStatus =
 
 export type PageImageKey =
   | "home"
+  | "institutional"
+  | "document"
+  | "dashboard"
   | "copper"
   | "nickel"
   | "verification"
@@ -157,36 +160,65 @@ export type PageImage = Readonly<{
   alt: string;
   caption: string;
   illustrative: true;
+  layout?: "safe-left" | "full-bleed";
 }>;
 
 export const PAGE_IMAGE_LIBRARY: Readonly<Record<PageImageKey, PageImage>> = {
   home: {
-    src: "/images/generated/home/reservechain-home-industrial-rwa-hero-wide.avif",
-    mobileSrc: "/images/generated/home/reservechain-home-industrial-rwa-hero-mobile.avif",
-    alt: "Illustrative industrial materials and controlled digital records in a dark technical environment",
+    src: "/images/generated/hero-archetypes/ecosystem-multi-asset-hero-wide.avif",
+    mobileSrc: "/images/generated/hero-archetypes/ecosystem-multi-asset-hero-mobile.avif",
+    alt: "Illustrative composition of copper powder, nickel wire, precious metal, gemstone and framed art",
     caption: "Illustrative visual — not evidence of assets, ownership, verification or custody.",
     illustrative: true,
+    layout: "safe-left",
+  },
+  institutional: {
+    src: "/images/generated/hero-archetypes/institutional-metals-globe-hero-wide.avif",
+    mobileSrc: "/images/generated/hero-archetypes/institutional-metals-globe-hero-mobile.avif",
+    alt: "Illustrative institutional composition of industrial materials, a controlled case and network globe",
+    caption: "Illustrative visual — no asset, provider, facility or operating state is represented.",
+    illustrative: true,
+    layout: "safe-left",
+  },
+  document: {
+    src: "/images/generated/hero-archetypes/document-governance-hero-wide.avif",
+    mobileSrc: "/images/generated/hero-archetypes/document-governance-hero-mobile.avif",
+    alt: "Illustrative institutional report with industrial material references",
+    caption: "Illustrative document visual — not a published or approved ReserveChain document.",
+    illustrative: true,
+    layout: "safe-left",
+  },
+  dashboard: {
+    src: "/images/generated/hero-archetypes/platform-dashboard-hero-wide.avif",
+    mobileSrc: "/images/generated/hero-archetypes/platform-dashboard-hero-mobile.avif",
+    alt: "Illustrative platform dashboard with industrial material references",
+    caption: "Illustrative interface — no live platform, reserve value or operational status is represented.",
+    illustrative: true,
+    layout: "safe-left",
   },
   copper: {
-    src: "/images/generated/copper/copper-powder-macro-illustrative-wide.avif",
-    mobileSrc: "/images/generated/copper/copper-powder-macro-illustrative-mobile.avif",
+    src: "/images/generated/hero-archetypes/copper-powder-product-hero-wide.avif",
+    mobileSrc: "/images/generated/hero-archetypes/copper-powder-product-hero-mobile.avif",
     alt: "Illustrative macro view of copper-colored powder in a controlled laboratory setting",
     caption: "Illustrative visual — not a ReserveChain asset, sample or laboratory result.",
     illustrative: true,
+    layout: "safe-left",
   },
   nickel: {
-    src: "/images/generated/nickel/nickel-wire-lab-measurement-illustrative-wide.avif",
-    mobileSrc: "/images/generated/nickel/nickel-wire-lab-measurement-illustrative-mobile.avif",
+    src: "/images/generated/hero-archetypes/nickel-wire-product-hero-wide.avif",
+    mobileSrc: "/images/generated/hero-archetypes/nickel-wire-product-hero-mobile.avif",
     alt: "Illustrative ultrafine nickel wire measurement scene with a precision instrument",
     caption: "Illustrative visual — not a measurement record, specification or product sample.",
     illustrative: true,
+    layout: "safe-left",
   },
   verification: {
-    src: "/images/generated/platform/asset-verification-chain-of-evidence-illustrative-wide.avif",
-    mobileSrc: "/images/generated/platform/asset-verification-chain-of-evidence-illustrative-mobile.avif",
+    src: "/images/generated/hero-archetypes/platform-emblem-hero-wide.avif",
+    mobileSrc: "/images/generated/hero-archetypes/platform-emblem-hero-mobile.avif",
     alt: "Illustrative chain-of-evidence workflow for an industrial material",
     caption: "Illustrative visual — no laboratory, provider or verification outcome is represented.",
     illustrative: true,
+    layout: "safe-left",
   },
   laboratory: {
     src: "/images/generated/platform/laboratory-inspection-materials-analysis-illustrative-wide.avif",
@@ -196,39 +228,44 @@ export const PAGE_IMAGE_LIBRARY: Readonly<Record<PageImageKey, PageImage>> = {
     illustrative: true,
   },
   custody: {
-    src: "/images/generated/platform/secure-custody-segregated-storage-illustrative-wide.avif",
-    mobileSrc: "/images/generated/platform/secure-custody-segregated-storage-illustrative-mobile.avif",
+    src: "/images/generated/hero-archetypes/vault-custody-hero-wide.avif",
+    mobileSrc: "/images/generated/hero-archetypes/vault-custody-hero-mobile.avif",
     alt: "Illustrative segregated industrial storage and inventory-control environment",
     caption: "Illustrative visual — not an actual ReserveChain facility or custody arrangement.",
     illustrative: true,
+    layout: "safe-left",
   },
   passport: {
-    src: "/images/generated/platform/digital-asset-passport-interface-demo-illustrative-wide.avif",
-    mobileSrc: "/images/generated/platform/digital-asset-passport-interface-demo-illustrative-mobile.avif",
+    src: "/images/generated/hero-archetypes/platform-dashboard-hero-wide.avif",
+    mobileSrc: "/images/generated/hero-archetypes/platform-dashboard-hero-mobile.avif",
     alt: "Illustrative Digital Asset Passport interface with evidence and status fields",
     caption: "Illustrative interface — not a live blockchain record or approved asset passport.",
     illustrative: true,
+    layout: "safe-left",
   },
   reserves: {
-    src: "/images/generated/platform/proof-of-reserves-reconciliation-demo-illustrative-wide.avif",
-    mobileSrc: "/images/generated/platform/proof-of-reserves-reconciliation-demo-illustrative-mobile.avif",
+    src: "/images/generated/hero-archetypes/platform-dashboard-hero-wide.avif",
+    mobileSrc: "/images/generated/hero-archetypes/platform-dashboard-hero-mobile.avif",
     alt: "Illustrative reserve-reconciliation interface with pending data states",
     caption: "Illustrative interface — no reserve amount, coverage or attestation is represented.",
     illustrative: true,
+    layout: "safe-left",
   },
   tokenization: {
-    src: "/images/generated/platform/tokenization-control-architecture-illustrative-wide.avif",
-    mobileSrc: "/images/generated/platform/tokenization-control-architecture-illustrative-mobile.avif",
+    src: "/images/generated/hero-archetypes/platform-emblem-hero-wide.avif",
+    mobileSrc: "/images/generated/hero-archetypes/platform-emblem-hero-mobile.avif",
     alt: "Illustrative controlled tokenization architecture connected to physical-asset records",
     caption: "Illustrative visual — tokenization is not active and no token terms are represented.",
     illustrative: true,
+    layout: "safe-left",
   },
   redemption: {
-    src: "/images/generated/platform/physical-redemption-logistics-workflow-illustrative-wide.avif",
-    mobileSrc: "/images/generated/platform/physical-redemption-logistics-workflow-illustrative-mobile.avif",
+    src: "/images/generated/hero-archetypes/vault-custody-hero-wide.avif",
+    mobileSrc: "/images/generated/hero-archetypes/vault-custody-hero-mobile.avif",
     alt: "Illustrative controlled logistics workflow for a possible future physical release",
     caption: "Illustrative visual — redemption, custody release and logistics are not active.",
     illustrative: true,
+    layout: "safe-left",
   },
   enterprise: {
     src: "/images/generated/enterprise/enterprise-rwa-infrastructure-illustrative-wide.avif",
@@ -252,11 +289,12 @@ export const PAGE_IMAGE_LIBRARY: Readonly<Record<PageImageKey, PageImage>> = {
     illustrative: true,
   },
   licensing: {
-    src: "/images/generated/enterprise/technology-licensing-white-label-illustrative-wide.avif",
-    mobileSrc: "/images/generated/enterprise/technology-licensing-white-label-illustrative-mobile.avif",
+    src: "/images/generated/hero-archetypes/platform-emblem-hero-wide.avif",
+    mobileSrc: "/images/generated/hero-archetypes/platform-emblem-hero-mobile.avif",
     alt: "Illustrative modular technology architecture for an enterprise implementation",
     caption: "Illustrative visual — no licensed deployment or client implementation is represented.",
     illustrative: true,
+    layout: "safe-left",
   },
   future: {
     src: "/images/generated/future-assets/future-precious-metals-illustrative-wide.avif",
@@ -314,7 +352,7 @@ export const PAGE_DEFINITIONS: readonly PageDefinition[] = [
     description:
       "Learn why ReserveChain is developing evidence-first infrastructure for industrial assets, controlled records and future digital participation.",
     eyebrow: "Company · Purpose and operating model",
-    heroTitle: "Industrial assets deserve infrastructure built around their evidence.",
+    heroTitle: "About ReserveChain",
     heroSummary:
       "ReserveChain is being developed to connect physical-asset identity, documentation and controlled digital records without treating tokenization as a substitute for proof.",
     sections: [
@@ -1539,8 +1577,39 @@ const dynamicRouteMatches = (template: string, route: string): boolean => {
 export const getPageDefinition = (route: string): PageDefinition | undefined =>
   PAGE_DEFINITIONS.find((page) => dynamicRouteMatches(page.route, route));
 
-export const getPageImage = (page: Pick<PageDefinition, "image">): PageImage =>
-  PAGE_IMAGE_LIBRARY[page.image];
+const PAGE_IMAGE_OVERRIDES: Partial<Readonly<Record<PageRoute, PageImageKey>>> = {
+  "/about": "institutional",
+  "/development-status": "dashboard",
+  "/governance": "document",
+  "/news": "institutional",
+  "/contact": "institutional",
+  "/platform/infrastructure": "dashboard",
+  "/portal/redemption": "dashboard",
+  "/participation/overview": "institutional",
+  "/participation/discount-methodology": "home",
+  "/participation/restricted-jurisdictions": "institutional",
+  "/enterprise": "dashboard",
+  "/resources": "document",
+  "/resources/documentation": "document",
+  "/resources/whitepaper": "document",
+  "/resources/investor-presentation": "document",
+  "/resources/faq": "institutional",
+  "/legal/risk-disclosure": "institutional",
+  "/legal/anti-fraud": "institutional",
+  "/legal": "institutional",
+  "/legal/privacy": "institutional",
+  "/legal/terms": "institutional",
+  "/support": "institutional",
+  "/admin": "dashboard",
+  "/maintenance": "institutional",
+};
+
+export const getPageImage = (
+  page: Pick<PageDefinition, "image" | "route">,
+): PageImage => {
+  const imageKey = PAGE_IMAGE_OVERRIDES[page.route] ?? page.image;
+  return PAGE_IMAGE_LIBRARY[imageKey];
+};
 
 /**
  * Intended for QA scripts and tests. It throws on content drift rather than

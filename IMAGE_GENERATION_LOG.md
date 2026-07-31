@@ -306,6 +306,29 @@ The processor uses focal anchors for selected wide compositions, Lanczos resizin
 - **Limitations:** Objects and inspection cues are synthetic. The visual does not define a supported asset category, approved onboarding standard, roadmap commitment, or commercial offering.
 - **Non-evidence note:** This image is not evidence that any additional asset class is owned, approved, onboarded, verified, tokenized, or scheduled for launch.
 
+## Reference-driven hero archetypes — 2026-07-31
+
+These eight assets were generated with the OpenAI built-in `imagegen` tool from
+the client-supplied full-page screenshots as composition references. The source
+screenshots contain embedded UI and are not suitable production hero files, so
+each scene was rebuilt at 1672 × 941 with a clean left text-safe area, no page
+copy, no readable labels, and no unsupported operational claims.
+
+| Asset | Final prompt summary | Source | Public delivery |
+|---|---|---|---|
+| `ecosystem-multi-asset-hero` | Copper powder, nickel wire, plain gold bars, emerald and framed landscape; exact homepage still-life hierarchy; dark 40% left safe area. | `source-assets/generated/hero-archetypes/ecosystem-multi-asset-hero.png` | `/images/generated/hero-archetypes/ecosystem-multi-asset-hero-{wide|mobile}.{avif|webp}` |
+| `institutional-metals-globe-hero` | Matte controlled case/cube, copper powder, nickel coils, copper/nickel ingots and restrained network globe; no text or values. | `source-assets/generated/hero-archetypes/institutional-metals-globe-hero.png` | `/images/generated/hero-archetypes/institutional-metals-globe-hero-{wide|mobile}.{avif|webp}` |
+| `document-governance-hero` | Unlettered institutional report, material references and subtle globe arc; document, resources and governance archetype. | `source-assets/generated/hero-archetypes/document-governance-hero.png` | `/images/generated/hero-archetypes/document-governance-hero-{wide|mobile}.{avif|webp}` |
+| `platform-emblem-hero` | Architectural graphite cube on a pedestal with four unlabeled evidence/material callouts; no coin or blockchain branding. | `source-assets/generated/hero-archetypes/platform-emblem-hero.png` | `/images/generated/hero-archetypes/platform-emblem-hero-{wide|mobile}.{avif|webp}` |
+| `vault-custody-hero` | Monumental open dark vault, controlled case, copper powder and nickel wire; no named facility or custody claim. | `source-assets/generated/hero-archetypes/vault-custody-hero.png` | `/images/generated/hero-archetypes/vault-custody-hero-{wide|mobile}.{avif|webp}` |
+| `platform-dashboard-hero` | Conceptual dark platform monitor with abstract non-readable modules and material cues; no live values or statuses. | `source-assets/generated/hero-archetypes/platform-dashboard-hero.png` | `/images/generated/hero-archetypes/platform-dashboard-hero-{wide|mobile}.{avif|webp}` |
+| `copper-powder-product-hero` | Ultrafine copper powder in a black bowl, plain ingot and small geometric cube; fine-particle texture refinement only. | `source-assets/generated/hero-archetypes/copper-powder-product-hero.png` | `/images/generated/hero-archetypes/copper-powder-product-hero-{wide|mobile}.{avif|webp}` |
+| `nickel-wire-product-hero` | Tightly wound fine nickel wire, loose coil and precision instrument with a subtle globe halo; no specification labels. | `source-assets/generated/hero-archetypes/nickel-wire-product-hero.png` | `/images/generated/hero-archetypes/nickel-wire-product-hero-{wide|mobile}.{avif|webp}` |
+
+All assets are illustrative concepts. Responsive crops and AVIF/WebP derivatives
+were created with `scripts/process_generated_images.py` using right-weighted crop
+anchors so the subject survives mobile layouts.
+
 ## Implementation rules
 
 - Keep a persistent, visible `ILLUSTRATIVE` or `FUTURE CATEGORY / PRE-LAUNCH` label next to generated imagery. Alt text alone is insufficient.

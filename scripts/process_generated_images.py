@@ -21,6 +21,14 @@ VARIANTS = {
 # Keep the meaningful material or interface in frame while producing alternate crops.
 ANCHORS = {
     "reservechain-home-industrial-rwa-hero": (0.64, 0.50),
+    "ecosystem-multi-asset-hero": (0.72, 0.54),
+    "institutional-metals-globe-hero": (0.72, 0.52),
+    "document-governance-hero": (0.70, 0.52),
+    "platform-emblem-hero": (0.70, 0.52),
+    "vault-custody-hero": (0.72, 0.52),
+    "platform-dashboard-hero": (0.72, 0.52),
+    "copper-powder-product-hero": (0.72, 0.54),
+    "nickel-wire-product-hero": (0.72, 0.54),
     "copper-powder-macro-illustrative": (0.62, 0.52),
     "nickel-wire-lab-measurement-illustrative": (0.64, 0.52),
     "asset-verification-chain-of-evidence-illustrative": (0.66, 0.52),

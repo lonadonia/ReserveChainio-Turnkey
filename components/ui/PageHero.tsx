@@ -13,11 +13,17 @@ type PageHeroProps = {
 
 export function PageHero({ page, image }: PageHeroProps) {
   return (
-    <section className="page-hero">
-      <picture className="page-hero__media">
+    <section
+      className={`page-hero page-hero--${image.layout ?? "full-bleed"}`}
+      data-image={page.image}
+    >
+      <figure className="page-hero__media">
+        <picture>
         <source media="(max-width: 640px)" srcSet={image.mobileSrc} />
         <img src={image.src} alt="" width="1920" height="1080" />
-      </picture>
+        </picture>
+        <figcaption>{image.caption}</figcaption>
+      </figure>
       <div className="container page-hero__content">
         <Breadcrumbs route={page.route} current={page.title} />
         <span className="eyebrow">{page.eyebrow}</span>

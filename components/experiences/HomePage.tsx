@@ -35,23 +35,28 @@ import {
 const trustPillars = [
   {
     icon: Fingerprint,
-    title: "Identity & provenance",
-    body: "Physical identity, source relationships and controlled record history are kept upstream of digital representation.",
+    title: "Physical identity",
+    body: "Asset identity and provenance begin before any digital projection.",
   },
   {
     icon: ScanSearch,
     title: "Independent evidence",
-    body: "Verification records remain separate from editorial publication, with pending inputs visible instead of inferred.",
+    body: "Sources and review decisions remain attributable and separate.",
   },
   {
     icon: LockKeyhole,
-    title: "Custody controls",
-    body: "A planned segregation and chain-of-custody model preserves identifiers, movements and release dependencies.",
+    title: "Custody framework",
+    body: "Planned segregation and release controls preserve identifier continuity.",
+  },
+  {
+    icon: FileKey2,
+    title: "Digital Asset Passports",
+    body: "Approved fields, documents and limitations travel together.",
   },
   {
     icon: Database,
-    title: "Canonical records",
-    body: "Registry, Passport, reserve preview and program pages project from the same status-controlled source.",
+    title: "Controlled reconciliation",
+    body: "Reserve views inherit source state instead of inferring certainty.",
   },
 ] as const;
 
@@ -119,10 +124,10 @@ export function HomePage() {
         <picture className="hero__media">
           <source
             media="(max-width: 640px)"
-            srcSet="/images/generated/home/reservechain-home-industrial-rwa-hero-mobile.avif"
+            srcSet="/images/generated/hero-archetypes/ecosystem-multi-asset-hero-mobile.avif"
           />
           <img
-            src="/images/generated/home/reservechain-home-industrial-rwa-hero-wide.avif"
+            src="/images/generated/hero-archetypes/ecosystem-multi-asset-hero-wide.avif"
             alt=""
             width="1920"
             height="1080"
@@ -132,7 +137,7 @@ export function HomePage() {
         <div className="container hero__grid">
           <div className="hero__content">
             <span className="eyebrow">
-              Institutional industrial-asset infrastructure
+              Building evidence infrastructure for real-world assets
             </span>
             <h1>
               Physical assets first.{" "}
@@ -160,51 +165,40 @@ export function HomePage() {
               <span className="badge">Swiss pre-incorporation</span>
             </div>
           </div>
-          <aside className="hero__aside">
-            <div className="hero__aside-card">
-              <h2>Evidence gate</h2>
-              <div className="process">
-                {[
-                  ["Physical identity", "Defined before publication"],
-                  ["Source evidence", "Reviewed independently"],
-                  ["Controlled record", "Approved by scope"],
-                  ["Digital projection", "Inherits every limitation"],
-                ].map(([title, body]) => (
-                  <article className="process__step" key={title}>
-                    <h3>{title}</h3>
-                    <p>{body}</p>
-                  </article>
-                ))}
+        </div>
+        <p className="hero__caption">
+          Illustrative multi-asset composition — not evidence of assets,
+          reserves, custody or availability.
+        </p>
+      </section>
+
+      <section className="hero-trust" aria-label="ReserveChain trust architecture">
+        <div className="container hero-trust__grid">
+          {trustPillars.map(({ icon: Icon, title, body }) => (
+            <article className="hero-trust__item" key={title}>
+              <span className="hero-trust__icon">
+                <Icon aria-hidden="true" />
+              </span>
+              <div>
+                <h2>{title}</h2>
+                <p>{body}</p>
               </div>
-            </div>
-          </aside>
+            </article>
+          ))}
+        </div>
+        <div className="container hero-trust__status">
+          <span>Two illustrative initial material programs</span>
+          <span>One canonical record architecture</span>
+          <span>Prelaunch controls visible by design</span>
+          <Link href="/development-status">
+            View platform status <ArrowRight size={14} aria-hidden="true" />
+          </Link>
         </div>
       </section>
 
       <section className="section-compact">
         <div className="container">
           <DisclosurePanel />
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container">
-          <SectionHeading
-            eyebrow="Chain of trust"
-            title="Infrastructure designed around what can be evidenced."
-            description="ReserveChain keeps physical identity, verification, custody and publication states distinct. A polished interface never upgrades a pending record into a claim."
-          />
-          <div className="grid grid-4">
-            {trustPillars.map(({ icon: Icon, title, body }) => (
-              <article className="card interactive-card" key={title}>
-                <span className="card__icon">
-                  <Icon aria-hidden="true" />
-                </span>
-                <h3>{title}</h3>
-                <p>{body}</p>
-              </article>
-            ))}
-          </div>
         </div>
       </section>
 
