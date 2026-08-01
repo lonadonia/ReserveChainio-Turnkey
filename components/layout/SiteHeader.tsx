@@ -12,11 +12,23 @@ import {
 
 import { navigationIcon } from "./navigation-icons";
 
+const MOBILE_FOCUSABLE_SELECTOR = [
+  "a[href]",
+  "button:not([disabled])",
+  "input:not([disabled])",
+  "select:not([disabled])",
+  "textarea:not([disabled])",
+  "summary",
+  '[tabindex]:not([tabindex="-1"])',
+].join(", ");
+
 export function SiteHeader() {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const mobileRef = useRef<HTMLElement>(null);
+  const mobileToggleRef = useRef<HTMLButtonElement>(null);
+  const mobileWasOpenRef = useRef(false);
 
   useEffect(() => {
     document.body.classList.toggle("nav-locked", mobileOpen);
@@ -34,9 +46,49 @@ export function SiteHeader() {
       }
     };
     const handleKey = (event: KeyboardEvent) => {
+      if (event.key === "Tab" && mobileOpen && mobileRef.current) {
+        const dialog = mobileRef.current;
+        const focusableElements = Array.from(
+          dialog.querySelectorAll<HTMLElement>(MOBILE_FOCUSABLE_SELECTOR),
+        ).filter((element) => element.getClientRects().length > 0);
+
+        if (focusableElements.length === 0) {
+          event.preventDefault();
+          dialog.focus();
+          return;
+        }
+
+        const firstElement = focusableElements[0];
+        const lastElement = focusableElements[focusableElements.length - 1];
+        const activeElement = document.activeElement;
+        const focusIsInsideDialog =
+          activeElement !== null && dialog.contains(activeElement);
+
+        if (event.shiftKey) {
+          if (!focusIsInsideDialog || activeElement === firstElement) {
+            event.preventDefault();
+            lastElement.focus();
+          }
+        } else if (!focusIsInsideDialog || activeElement === lastElement) {
+          event.preventDefault();
+          firstElement.focus();
+        }
+
+        return;
+      }
+
       if (event.key === "Escape") {
+        const desktopTrigger =
+          document.activeElement instanceof HTMLElement
+            ? document.activeElement
+                .closest(".nav-item")
+                ?.querySelector<HTMLButtonElement>(".nav-trigger") ?? null
+            : null;
         setOpenMenu(null);
         setMobileOpen(false);
+        if (desktopTrigger) {
+          window.requestAnimationFrame(() => desktopTrigger.focus());
+        }
       }
     };
     document.addEventListener("pointerdown", handlePointer);
@@ -45,13 +97,23 @@ export function SiteHeader() {
       document.removeEventListener("pointerdown", handlePointer);
       document.removeEventListener("keydown", handleKey);
     };
-  }, [openMenu]);
+  }, [mobileOpen, openMenu]);
 
   useEffect(() => {
     if (mobileOpen) {
-      mobileRef.current
-        ?.querySelector<HTMLElement>("button, a, summary")
-        ?.focus();
+      mobileWasOpenRef.current = true;
+      const animationFrame = window.requestAnimationFrame(() => {
+        mobileRef.current
+          ?.querySelector<HTMLElement>(MOBILE_FOCUSABLE_SELECTOR)
+          ?.focus();
+      });
+
+      return () => window.cancelAnimationFrame(animationFrame);
+    }
+
+    if (mobileWasOpenRef.current) {
+      mobileWasOpenRef.current = false;
+      mobileToggleRef.current?.focus();
     }
   }, [mobileOpen]);
 
@@ -138,10 +200,11 @@ export function SiteHeader() {
             <button
               className="mobile-nav-toggle icon-button"
               type="button"
-              aria-label="Open navigation"
+              aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation"
-              onClick={() => setMobileOpen(true)}
+              onClick={() => setMobileOpen((open) => !open)}
+              ref={mobileToggleRef}
             >
               <Menu aria-hidden="true" />
             </button>
@@ -165,6 +228,7 @@ export function SiteHeader() {
         aria-label="Mobile navigation"
         role="dialog"
         ref={mobileRef}
+        tabIndex={-1}
       >
         <header className="mobile-nav__header">
           <img

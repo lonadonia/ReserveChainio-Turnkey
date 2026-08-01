@@ -136,8 +136,17 @@ export default async function AssetRecordPage({
             title="Every missing value keeps its evidence state."
             description="No value is inferred from the program descriptor, generated imagery or an unavailable document."
           />
-          <div className="data-table-wrap">
+          <div
+            className="data-table-wrap data-table-wrap--mobile-scroll"
+            role="region"
+            aria-label="Technical fields and evidence states"
+            tabIndex={0}
+          >
             <table className="data-table">
+              <caption className="sr-only">
+                Technical fields, published values, evidence states and source
+                relationships
+              </caption>
               <thead>
                 <tr>
                   <th>Field</th>

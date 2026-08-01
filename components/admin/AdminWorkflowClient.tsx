@@ -495,8 +495,17 @@ export function AdminWorkflowClient({
             </p>
           </div>
 
-          <div className="data-table-wrap">
+          <div
+            className="data-table-wrap"
+            role="region"
+            aria-label="Append-only workflow event history"
+            tabIndex={0}
+          >
             <table className="data-table">
+              <caption className="sr-only">
+                Append-only workflow events with sequence, actor and hash
+                relationships
+              </caption>
               <thead>
                 <tr>
                   <th>Sequence</th>

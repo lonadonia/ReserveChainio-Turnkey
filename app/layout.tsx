@@ -11,6 +11,7 @@ import {
 
 import { fontVariables } from "./fonts";
 import "./globals.css";
+import "./reference-refresh.css";
 
 export const metadata: Metadata = {
   ...DEFAULT_METADATA,

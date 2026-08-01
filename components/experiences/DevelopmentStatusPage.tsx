@@ -1,3 +1,7 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+
+import { CtaBlock } from "@/components/ui/CtaBlock";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { StatusBadge } from "@/components/ui/StatusBadge";
@@ -51,8 +55,28 @@ export function DevelopmentStatusPage({
   image: PageImage;
 }) {
   return (
-    <>
+    <div className="development-status-page">
       <PageHero page={page} image={image} />
+
+      <section className="section-compact development-summary surface-band">
+        <div className="container development-summary__grid">
+          {[
+            ["04", "Controlled workstreams", "Corporate, technology, asset onboarding and future operations"],
+            ["02", "Implemented foundations", "Public experience and canonical demo data layer"],
+            ["05", "Approval dependencies", "Legal, evidence, custody, insurance and launch readiness"],
+            ["00", "Active offerings", "No token, allocation, reserve or redemption is active"],
+          ].map(([value, label, note]) => (
+            <article key={label}>
+              <strong>{value}</strong>
+              <div>
+                <span>{label}</span>
+                <p>{note}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
       <section className="section">
         <div className="container">
           <SectionHeading
@@ -60,7 +84,7 @@ export function DevelopmentStatusPage({
             title="Foundation work is not the same as operational readiness."
             description="Completed labels are limited to the explicit working-draft scope. Asset, provider, legal and launch dependencies remain incomplete until approved source records exist."
           />
-          <div className="grid grid-2">
+          <div className="grid development-workstream-grid">
             {workstreams.map((workstream) => (
               <section className="dashboard-panel" key={workstream.group}>
                 <h3>{workstream.group}</h3>
@@ -80,6 +104,49 @@ export function DevelopmentStatusPage({
           </div>
         </div>
       </section>
-    </>
+
+      <section className="section-compact surface-band">
+        <div className="container">
+          <SectionHeading
+            eyebrow="Readiness sequence"
+            title="Progress moves through explicit evidence and approval gates."
+            description="A completed interface or schema does not advance the corporate, asset, provider or operating state automatically."
+          />
+          <ol className="development-roadmap">
+            {[
+              ["Foundation", "completed", "Public shell and central data structures"],
+              ["Evidence intake", "awaiting_information", "Approved program and source records"],
+              ["Independent review", "planned", "Qualified reviewers and decisions"],
+              ["Operating arrangements", "awaiting_approval", "Custody, insurance and legal controls"],
+              ["Readiness decision", "inactive", "Final approval before any future operation"],
+            ].map(([title, status, note], index) => (
+              <li key={title}>
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                <div>
+                  <StatusBadge status={status} />
+                  <h3>{title}</h3>
+                  <p>{note}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <Link className="card__link" href="/contact">
+            Ask about a specific workstream <ArrowRight size={15} aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
+
+      <section className="section-compact">
+        <div className="container">
+          <CtaBlock
+            eyebrow="Status review"
+            title="Follow the evidence, not a visual completion signal."
+            description="Use the architecture and resource pages to inspect what is represented, what remains planned and what still requires approved inputs."
+            primary={{ label: "How it works", href: "/platform/how-it-works" }}
+            secondary={{ label: "Browse resources", href: "/resources" }}
+          />
+        </div>
+      </section>
+    </div>
   );
 }
