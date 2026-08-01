@@ -101,6 +101,10 @@ try {
     positionX: 0,
     positionY: 0,
   });
+  await command("Emulation.setEmulatedMedia", {
+    media: "screen",
+    features: [{ name: "prefers-reduced-motion", value: "reduce" }],
+  });
   await command("Page.navigate", { url });
   for (let attempt = 0; attempt < 48; attempt += 1) {
     const ready = await command("Runtime.evaluate", {
@@ -112,6 +116,26 @@ try {
     await new Promise((resolveWait) => setTimeout(resolveWait, 250));
   }
   await new Promise((resolveWait) => setTimeout(resolveWait, 700));
+
+  // Visit the full document before capture so view-timeline reveals and lazy
+  // media reach their settled state in full-page screenshots.
+  await command("Runtime.evaluate", {
+    awaitPromise: true,
+    returnByValue: true,
+    expression: `(async () => {
+      const pause = (duration) => new Promise((resolve) => setTimeout(resolve, duration));
+      const step = Math.max(Math.floor(innerHeight * 0.82), 560);
+      const limit = document.documentElement.scrollHeight;
+      for (let offset = 0; offset < limit; offset += step) {
+        scrollTo({ top: offset, behavior: "instant" });
+        await pause(45);
+      }
+      scrollTo({ top: 0, behavior: "instant" });
+      await pause(180);
+      return document.documentElement.scrollHeight;
+    })()`,
+  });
+
   if (action === "open-nav") {
     await command("Runtime.evaluate", {
       returnByValue: true,

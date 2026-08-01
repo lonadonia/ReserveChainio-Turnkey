@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CheckCircle2, LoaderCircle } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import type { z } from "zod";
 
@@ -32,6 +32,7 @@ type ApiResponse = {
 export function WaitlistForm() {
   const [serverError, setServerError] = useState<string | null>(null);
   const [confirmation, setConfirmation] = useState<ApiResponse | null>(null);
+  const successRef = useRef<HTMLElement>(null);
   const {
     register,
     handleSubmit,
@@ -70,6 +71,12 @@ export function WaitlistForm() {
     serverError,
   ].filter((message): message is string => Boolean(message));
 
+  useEffect(() => {
+    if (confirmation?.ok) {
+      successRef.current?.focus();
+    }
+  }, [confirmation]);
+
   async function onSubmit(values: WaitlistFormOutput): Promise<void> {
     setServerError(null);
 
@@ -98,7 +105,14 @@ export function WaitlistForm() {
 
   if (confirmation?.ok) {
     return (
-      <section className="form-success" aria-live="polite">
+      <section
+        className="form-success"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        ref={successRef}
+        tabIndex={-1}
+      >
         <CheckCircle2 aria-hidden="true" />
         <h2>{SHORT_DISCLOSURES.formConfirmation}</h2>
         <p>
@@ -132,8 +146,13 @@ export function WaitlistForm() {
             className="input"
             id="waitlist-first-name"
             autoComplete="given-name"
+            required
+            aria-required="true"
             aria-invalid={Boolean(errors.firstName)}
             aria-describedby={
+              errors.firstName ? "waitlist-first-name-error" : undefined
+            }
+            aria-errormessage={
               errors.firstName ? "waitlist-first-name-error" : undefined
             }
             {...register("firstName")}
@@ -151,8 +170,13 @@ export function WaitlistForm() {
             className="input"
             id="waitlist-last-name"
             autoComplete="family-name"
+            required
+            aria-required="true"
             aria-invalid={Boolean(errors.lastName)}
             aria-describedby={
+              errors.lastName ? "waitlist-last-name-error" : undefined
+            }
+            aria-errormessage={
               errors.lastName ? "waitlist-last-name-error" : undefined
             }
             {...register("lastName")}
@@ -172,8 +196,13 @@ export function WaitlistForm() {
             type="email"
             inputMode="email"
             autoComplete="email"
+            required
+            aria-required="true"
             aria-invalid={Boolean(errors.email)}
             aria-describedby={
+              errors.email ? "waitlist-email-error" : undefined
+            }
+            aria-errormessage={
               errors.email ? "waitlist-email-error" : undefined
             }
             {...register("email")}
@@ -194,8 +223,17 @@ export function WaitlistForm() {
             inputMode="text"
             maxLength={2}
             placeholder="Two-letter ISO code, e.g. CH"
+            required
+            aria-required="true"
             aria-invalid={Boolean(errors.countryCode)}
-            aria-describedby="waitlist-country-hint waitlist-country-error"
+            aria-describedby={
+              errors.countryCode
+                ? "waitlist-country-hint waitlist-country-error"
+                : "waitlist-country-hint"
+            }
+            aria-errormessage={
+              errors.countryCode ? "waitlist-country-error" : undefined
+            }
             {...register("countryCode")}
           />
           <p className="field__hint" id="waitlist-country-hint">
@@ -215,7 +253,19 @@ export function WaitlistForm() {
           <select
             className="select"
             id="waitlist-participant-type"
+            required
+            aria-required="true"
             aria-invalid={Boolean(errors.participantType)}
+            aria-describedby={
+              errors.participantType
+                ? "waitlist-participant-type-error"
+                : undefined
+            }
+            aria-errormessage={
+              errors.participantType
+                ? "waitlist-participant-type-error"
+                : undefined
+            }
             {...register("participantType")}
           >
             {PARTICIPANT_TYPE_OPTIONS.map((option) => (
@@ -224,14 +274,34 @@ export function WaitlistForm() {
               </option>
             ))}
           </select>
+          {errors.participantType ? (
+            <p
+              className="field__error"
+              id="waitlist-participant-type-error"
+            >
+              {errors.participantType.message}
+            </p>
+          ) : null}
         </div>
 
-        <fieldset className="field">
-          <legend>Registering as</legend>
+        <fieldset
+          className="field"
+          aria-invalid={Boolean(errors.entityType)}
+          aria-describedby={
+            errors.entityType ? "waitlist-entity-type-error" : undefined
+          }
+          aria-errormessage={
+            errors.entityType ? "waitlist-entity-type-error" : undefined
+          }
+        >
+          <legend>
+            Registering as <span className="field__hint">(required)</span>
+          </legend>
           <label className="checkbox">
             <input
               type="radio"
               value="individual"
+              required
               {...register("entityType")}
             />
             <span>Individual</span>
@@ -240,10 +310,16 @@ export function WaitlistForm() {
             <input
               type="radio"
               value="company"
+              required
               {...register("entityType")}
             />
             <span>Company or institution</span>
           </label>
+          {errors.entityType ? (
+            <p className="field__error" id="waitlist-entity-type-error">
+              {errors.entityType.message}
+            </p>
+          ) : null}
         </fieldset>
 
         {entityType === "company" ? (
@@ -253,8 +329,13 @@ export function WaitlistForm() {
               className="input"
               id="waitlist-company-name"
               autoComplete="organization"
+              required
+              aria-required="true"
               aria-invalid={Boolean(errors.companyName)}
               aria-describedby={
+                errors.companyName ? "waitlist-company-name-error" : undefined
+              }
+              aria-errormessage={
                 errors.companyName ? "waitlist-company-name-error" : undefined
               }
               {...register("companyName")}
@@ -267,8 +348,20 @@ export function WaitlistForm() {
           </div>
         ) : null}
 
-        <fieldset className="field field--full">
-          <legend>Areas of interest</legend>
+        <fieldset
+          className="field field--full"
+          aria-invalid={Boolean(errors.interestAreas)}
+          aria-describedby={
+            errors.interestAreas ? "waitlist-interest-areas-error" : undefined
+          }
+          aria-errormessage={
+            errors.interestAreas ? "waitlist-interest-areas-error" : undefined
+          }
+        >
+          <legend>
+            Areas of interest{" "}
+            <span className="field__hint">(select at least one — required)</span>
+          </legend>
           <div className="grid grid-2">
             {INTEREST_AREA_OPTIONS.map((option) => (
               <label className="checkbox" key={option.value}>
@@ -282,7 +375,9 @@ export function WaitlistForm() {
             ))}
           </div>
           {errors.interestAreas ? (
-            <p className="field__error">{errors.interestAreas.message}</p>
+            <p className="field__error" id="waitlist-interest-areas-error">
+              {errors.interestAreas.message}
+            </p>
           ) : null}
         </fieldset>
 
@@ -296,8 +391,20 @@ export function WaitlistForm() {
             id="waitlist-intended-use"
             maxLength={1_000}
             placeholder="Briefly describe your institutional, industrial or advisory interest."
+            aria-invalid={Boolean(errors.intendedUse)}
+            aria-describedby={
+              errors.intendedUse ? "waitlist-intended-use-error" : undefined
+            }
+            aria-errormessage={
+              errors.intendedUse ? "waitlist-intended-use-error" : undefined
+            }
             {...register("intendedUse")}
           />
+          {errors.intendedUse ? (
+            <p className="field__error" id="waitlist-intended-use-error">
+              {errors.intendedUse.message}
+            </p>
+          ) : null}
         </div>
       </div>
 
@@ -309,26 +416,61 @@ export function WaitlistForm() {
       </aside>
 
       <label className="checkbox">
-        <input type="checkbox" {...register("prelaunchAcknowledgement")} />
+        <input
+          id="waitlist-prelaunch-acknowledgement"
+          type="checkbox"
+          required
+          aria-required="true"
+          aria-invalid={Boolean(errors.prelaunchAcknowledgement)}
+          aria-describedby={
+            errors.prelaunchAcknowledgement
+              ? "waitlist-prelaunch-acknowledgement-error"
+              : undefined
+          }
+          aria-errormessage={
+            errors.prelaunchAcknowledgement
+              ? "waitlist-prelaunch-acknowledgement-error"
+              : undefined
+          }
+          {...register("prelaunchAcknowledgement")}
+        />
         <span>
           I have read and acknowledge the prelaunch disclosure above.
         </span>
       </label>
       {errors.prelaunchAcknowledgement ? (
-        <p className="field__error">
+        <p
+          className="field__error"
+          id="waitlist-prelaunch-acknowledgement-error"
+        >
           You must acknowledge the prelaunch disclosure.
         </p>
       ) : null}
 
       <label className="checkbox">
-        <input type="checkbox" {...register("consent")} />
+        <input
+          id="waitlist-consent"
+          type="checkbox"
+          required
+          aria-required="true"
+          aria-invalid={Boolean(errors.consent)}
+          aria-describedby={
+            errors.consent ? "waitlist-consent-error" : undefined
+          }
+          aria-errormessage={
+            errors.consent ? "waitlist-consent-error" : undefined
+          }
+          {...register("consent")}
+        />
         <span>
           I consent to ReserveChain processing this information to respond to
           my registration of interest.
         </span>
       </label>
       {errors.consent ? (
-        <p className="field__error">Consent is required.</p>
+        <p className="field__error" id="waitlist-consent-error">
+          Consent is required.
+        </p>
       ) : null}
 
       <div className="honeypot" aria-hidden="true">

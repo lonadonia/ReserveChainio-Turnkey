@@ -1,4 +1,3 @@
-/* eslint-disable @next/next/no-img-element -- The contextual visual is an already optimized local AVIF variant. */
 import Link from "next/link";
 import {
   AlertTriangle,
@@ -24,6 +23,7 @@ import { DisclosurePanel } from "@/components/ui/DisclosurePanel";
 import { DocumentCard } from "@/components/ui/DocumentCard";
 import { Lifecycle } from "@/components/ui/Lifecycle";
 import { PageHero } from "@/components/ui/PageHero";
+import { PageOverviewPanel } from "@/components/ui/PageOverviewPanel";
 import { ProgramCard } from "@/components/ui/ProgramCard";
 import { ReserveSnapshot } from "@/components/ui/ReserveSnapshot";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -35,6 +35,8 @@ import {
   passports,
   reserveSnapshots,
 } from "@/lib/data/canonical";
+
+import { ReferenceFamilyModule } from "./ReferenceFamilyModule";
 
 const routeModules: Readonly<
   Record<
@@ -390,48 +392,100 @@ function ResourcesModule() {
 }
 
 function FaqModule() {
+  const quickFacts = [
+    ["No active offering", "No token is being offered, sold or allocated through this website."],
+    ["Illustrative records", "Current Registry, Passport and reserve interfaces use clearly labelled demo data."],
+    ["Evidence-gated claims", "Pending values and provider dependencies remain visible instead of being inferred."],
+    ["Status-aware answers", "Published guidance follows the current prelaunch and development state."],
+  ] as const;
+
   return (
     <section className="section surface-band">
-      <div className="container-narrow">
+      <div className="container">
         <SectionHeading
           eyebrow="Frequently asked questions"
           title="Plain answers for a prelaunch platform."
           description="Every answer reflects the current status and avoids implying an active offering, reserve, provider or operating arrangement."
         />
-        <div className="faq-list">
-          {faqs.map((faq) => (
-            <details className="faq-item" key={faq.question}>
-              <summary>
-                {faq.question}
-                <ChevronDown aria-hidden="true" />
-              </summary>
-              <div className="faq-item__answer">
-                <p>{faq.answer}</p>
-              </div>
-            </details>
-          ))}
+        <div className="faq-reference-layout">
+          <nav className="faq-topic-rail" aria-label="FAQ topic shortcuts">
+            <span className="eyebrow">Topics</span>
+            {[0, 2, 4, 6].map((index) => (
+              <a href={`#faq-${index + 1}`} key={faqs[index].question}>
+                <span>0{index / 2 + 1}</span>
+                {faqs[index].question}
+              </a>
+            ))}
+            <Link className="card__link" href="/contact">
+              Ask a different question <ArrowRight size={15} aria-hidden="true" />
+            </Link>
+          </nav>
+
+          <div className="faq-list">
+            {faqs.map((faq, index) => (
+              <details className="faq-item" id={`faq-${index + 1}`} key={faq.question}>
+                <summary>
+                  <span className="faq-item__number">{String(index + 1).padStart(2, "0")}</span>
+                  {faq.question}
+                  <ChevronDown aria-hidden="true" />
+                </summary>
+                <div className="faq-item__answer">
+                  <p>{faq.answer}</p>
+                </div>
+              </details>
+            ))}
+          </div>
+
+          <aside className="faq-facts" aria-label="ReserveChain quick facts">
+            <span className="eyebrow">Quick facts</span>
+            {quickFacts.map(([title, body]) => (
+              <article key={title}>
+                <ShieldCheck aria-hidden="true" />
+                <div>
+                  <strong>{title}</strong>
+                  <p>{body}</p>
+                </div>
+              </article>
+            ))}
+          </aside>
         </div>
       </div>
     </section>
   );
 }
 
-function NoDataModule({
-  title,
-  body,
-}: {
-  title: string;
-  body: string;
-}) {
+function NewsModule() {
+  const channels = [
+    ["Corporate updates", "Formation, governance and approved operating-status notices."],
+    ["Program notices", "Approved Copper, Nickel or future program publication events."],
+    ["Platform releases", "Material working-draft changes and controlled documentation updates."],
+  ] as const;
+
   return (
     <section className="section surface-band">
-      <div className="container-narrow">
-        <div className="no-data">
-          <div className="no-data__inner">
-            <CircleOff aria-hidden="true" />
-            <span className="eyebrow">No approved records</span>
-            <h2>{title}</h2>
-            <p>{body}</p>
+      <div className="container">
+        <SectionHeading
+          eyebrow="Approved publication only"
+          title="An announcement exists only after review and release."
+          description="The reference archive and category structure are retained, while fabricated launches, partners, events and dates are replaced by truthful empty states."
+        />
+        <div className="news-reference-layout">
+          <div className="no-data news-reference-layout__empty">
+            <div className="no-data__inner">
+              <CircleOff aria-hidden="true" />
+              <span className="eyebrow">No approved announcements</span>
+              <h2>No publication is currently available.</h2>
+              <p>Future notices require an owner, source, review decision and approved publication state.</p>
+            </div>
+          </div>
+          <div className="news-channel-grid">
+            {channels.map(([title, body]) => (
+              <article className="card" key={title}>
+                <StatusBadge status="not_published" />
+                <h3>{title}</h3>
+                <p>{body}</p>
+              </article>
+            ))}
           </div>
         </div>
       </div>
@@ -499,12 +553,7 @@ function GenericModules({ page }: { page: PageDefinition }) {
   }
 
   if (page.route === "/news") {
-    return (
-      <NoDataModule
-        title="No approved announcements are published."
-        body="Future notices require an owner, review decision and approved publication state. Placeholder partnerships, launches or audits are never substituted."
-      />
-    );
+    return <NewsModule />;
   }
 
   const modules = routeModules[page.route];
@@ -554,7 +603,10 @@ export function GenericPage({
   image: PageImage;
 }) {
   return (
-    <>
+    <div
+      className={`generic-page generic-page--${page.kind}`}
+      data-route={page.route}
+    >
       <PageHero page={page} image={image} />
       {page.status === "illustrative-demo" ? (
         <section className="section-compact">
@@ -564,73 +616,42 @@ export function GenericPage({
         </section>
       ) : null}
 
-      <section className="section">
-        <div className="container">
-          <SectionHeading
-            eyebrow="Page purpose"
-            title={page.sections[0]?.title ?? page.heroTitle}
-            description={page.sections[0]?.body ?? page.heroSummary}
-          />
-          <div className="grid grid-2">
-            {page.sections.slice(1).map((section, index) => (
-              <article className="card content-section-card" id={section.id} key={section.id}>
-                <span className="content-section-card__index mono">
-                  {String(index + 2).padStart(2, "0")}
-                </span>
-                <h3>{section.title}</h3>
-                <p>{section.body}</p>
-                {section.points && section.points.length > 0 ? (
-                  <ul>
-                    {section.points.map((point) => (
-                      <li key={point}>{point}</li>
-                    ))}
-                  </ul>
-                ) : null}
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+      <PageOverviewPanel image={image} page={page} />
 
       <GenericModules page={page} />
+
+      <ReferenceFamilyModule page={page} />
 
       {(page.kind === "enterprise" ||
         page.kind === "market" ||
         page.kind === "strategy") && (
-        <section className="section">
+        <section className="section-compact generic-engagement">
           <div className="container">
-            <div className="grid grid-2">
-              <figure className="illustrative-media">
-                <img
-                  src={image.src}
-                  alt={image.alt}
-                  width="1920"
-                  height="1080"
-                  loading="lazy"
-                />
-                <figcaption>{image.caption}</figcaption>
-              </figure>
-              <article className="card">
-                <span className="card__icon">
-                  <AlertTriangle aria-hidden="true" />
-                </span>
+            <article className="engagement-strip">
+              <span className="card__icon">
+                <AlertTriangle aria-hidden="true" />
+              </span>
+              <div>
+                <span className="eyebrow">Institutional engagement</span>
                 <h3>Engagement begins with dependencies</h3>
                 <p>
                   A requirements discussion does not confirm onboarding,
                   technical suitability, asset acceptance, program availability
                   or future participation.
                 </p>
+              </div>
+              <div className="engagement-strip__action">
                 <Link className="card__link" href="/contact">
                   Route an enterprise enquiry{" "}
                   <ArrowRight size={15} aria-hidden="true" />
                 </Link>
-              </article>
-            </div>
+              </div>
+            </article>
           </div>
         </section>
       )}
 
-      <section className="section">
+      <section className="section-compact generic-page__cta">
         <div className="container">
           <CtaBlock
             eyebrow="Next step"
@@ -654,6 +675,6 @@ export function GenericPage({
           ) : null}
         </div>
       </section>
-    </>
+    </div>
   );
 }

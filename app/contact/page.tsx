@@ -24,7 +24,7 @@ export default function ContactPage() {
   }
 
   return (
-    <>
+    <div className="contact-page">
       <PageHero page={page} image={getPageImage(page)} />
 
       <section className="section">
@@ -35,12 +35,12 @@ export default function ContactPage() {
             description="Use this channel for enterprise services, asset onboarding, industrial-buyer requirements, technology licensing, support, media or legal enquiries. Do not send confidential evidence or identity documents."
           />
 
-          <div className="dashboard-grid">
+          <div className="dashboard-grid contact-page__layout">
             <div className="card">
               <ContactForm />
             </div>
 
-            <aside className="grid" aria-label="Enquiry pathways">
+            <aside className="grid contact-page__pathways" aria-label="Enquiry pathways">
               <article className="card">
                 <div className="card__icon">
                   <Building2 aria-hidden="true" />
@@ -78,11 +78,11 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="section surface-band">
+      <section className="section-compact surface-band">
         <div className="container-narrow">
           <DisclosurePanel />
         </div>
       </section>
-    </>
+    </div>
   );
 }

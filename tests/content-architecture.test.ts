@@ -9,6 +9,8 @@ import {
   PAGE_DEFINITIONS,
   PDF_ASSIGNMENT_ROUTES,
   validatePageArchitecture,
+  type PageImageKey,
+  type PageRoute,
 } from "../lib/content/pages";
 
 describe("public content architecture", () => {
@@ -59,8 +61,95 @@ describe("public content architecture", () => {
     }
   });
 
+  it("assigns every route to a context-specific image family", () => {
+    const expectedImageFamilies = {
+      home: ["/", "/assets"],
+      institutional: [
+        "/about",
+        "/contact",
+        "/assets/programs",
+        "/assets/initial-programs",
+        "/assets/industrial-metals",
+        "/participation",
+        "/participation/overview",
+        "/participation/acquisition-process",
+        "/participation/discount-methodology",
+        "/participation/eligibility",
+        "/participation/restricted-jurisdictions",
+        "/waitlist",
+        "/support",
+        "/maintenance",
+      ],
+      document: [
+        "/governance",
+        "/news",
+        "/resources",
+        "/resources/documentation",
+        "/resources/whitepaper",
+        "/resources/investor-presentation",
+        "/resources/faq",
+        "/legal/risk-disclosure",
+        "/legal/anti-fraud",
+        "/legal",
+        "/legal/privacy",
+        "/legal/terms",
+      ],
+      dashboard: [
+        "/development-status",
+        "/platform/infrastructure",
+        "/platform/technology",
+        "/portal",
+        "/registry",
+        "/registry/assets/[assetId]",
+        "/admin",
+      ],
+      verification: [
+        "/platform/how-it-works",
+        "/platform/security",
+        "/platform/verification",
+      ],
+      custody: [
+        "/platform/custody",
+        "/platform/redemption",
+        "/portal/redemption",
+      ],
+      reserves: ["/platform/proof-of-reserves"],
+      passport: [
+        "/platform/digital-asset-passports",
+        "/passports/[passportId]",
+      ],
+      tokenization: [
+        "/platform/tokenization",
+        "/enterprise/tokenization",
+      ],
+      copper: ["/assets/copper-powder", "/assets/copper-powder/gallery"],
+      nickel: ["/assets/nickel-wire", "/assets/nickel-wire/gallery"],
+      future: ["/assets/future-categories", "/strategy/future-of-rwa"],
+      buyer: ["/industrial-buyers"],
+      originator: ["/asset-owners"],
+      enterprise: ["/enterprise"],
+      licensing: ["/enterprise/licensing"],
+    } satisfies Partial<Record<PageImageKey, readonly PageRoute[]>>;
+
+    const imageByRoute = new Map(
+      PAGE_DEFINITIONS.map((page) => [page.route, page.image] as const),
+    );
+    const mappedRoutes = new Set<PageRoute>();
+
+    for (const [image, routes] of Object.entries(expectedImageFamilies)) {
+      for (const route of routes) {
+        expect(mappedRoutes.has(route)).toBe(false);
+        mappedRoutes.add(route);
+        expect(imageByRoute.get(route)).toBe(image);
+      }
+    }
+
+    expect(mappedRoutes).toEqual(
+      new Set(PAGE_DEFINITIONS.map((page) => page.route)),
+    );
+  });
+
   it("passes the module-level integrity check", () => {
     expect(validatePageArchitecture()).toBe(true);
   });
 });
-

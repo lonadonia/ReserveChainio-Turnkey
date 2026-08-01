@@ -107,6 +107,9 @@ export type PageStatus =
 
 export type PageImageKey =
   | "home"
+  | "institutional"
+  | "document"
+  | "dashboard"
   | "copper"
   | "nickel"
   | "verification"
@@ -157,36 +160,65 @@ export type PageImage = Readonly<{
   alt: string;
   caption: string;
   illustrative: true;
+  layout?: "safe-left" | "full-bleed";
 }>;
 
 export const PAGE_IMAGE_LIBRARY: Readonly<Record<PageImageKey, PageImage>> = {
   home: {
-    src: "/images/generated/home/reservechain-home-industrial-rwa-hero-wide.avif",
-    mobileSrc: "/images/generated/home/reservechain-home-industrial-rwa-hero-mobile.avif",
-    alt: "Illustrative industrial materials and controlled digital records in a dark technical environment",
+    src: "/images/generated/hero-archetypes/ecosystem-multi-asset-hero-wide.avif",
+    mobileSrc: "/images/generated/hero-archetypes/ecosystem-multi-asset-hero-mobile.avif",
+    alt: "Illustrative composition of copper powder, nickel wire, precious metal, gemstone and framed art",
     caption: "Illustrative visual — not evidence of assets, ownership, verification or custody.",
     illustrative: true,
+    layout: "safe-left",
+  },
+  institutional: {
+    src: "/images/generated/hero-archetypes/institutional-metals-globe-hero-wide.avif",
+    mobileSrc: "/images/generated/hero-archetypes/institutional-metals-globe-hero-mobile.avif",
+    alt: "Illustrative institutional composition of industrial materials, a controlled case and network globe",
+    caption: "Illustrative visual — no asset, provider, facility or operating state is represented.",
+    illustrative: true,
+    layout: "safe-left",
+  },
+  document: {
+    src: "/images/generated/hero-archetypes/document-governance-hero-wide.avif",
+    mobileSrc: "/images/generated/hero-archetypes/document-governance-hero-mobile.avif",
+    alt: "Illustrative institutional report with industrial material references",
+    caption: "Illustrative document visual — not a published or approved ReserveChain document.",
+    illustrative: true,
+    layout: "safe-left",
+  },
+  dashboard: {
+    src: "/images/generated/hero-archetypes/platform-dashboard-hero-wide.avif",
+    mobileSrc: "/images/generated/hero-archetypes/platform-dashboard-hero-mobile.avif",
+    alt: "Illustrative platform dashboard with industrial material references",
+    caption: "Illustrative interface — no live platform, reserve value or operational status is represented.",
+    illustrative: true,
+    layout: "safe-left",
   },
   copper: {
-    src: "/images/generated/copper/copper-powder-macro-illustrative-wide.avif",
-    mobileSrc: "/images/generated/copper/copper-powder-macro-illustrative-mobile.avif",
+    src: "/images/generated/hero-archetypes/copper-powder-product-hero-wide.avif",
+    mobileSrc: "/images/generated/hero-archetypes/copper-powder-product-hero-mobile.avif",
     alt: "Illustrative macro view of copper-colored powder in a controlled laboratory setting",
     caption: "Illustrative visual — not a ReserveChain asset, sample or laboratory result.",
     illustrative: true,
+    layout: "safe-left",
   },
   nickel: {
-    src: "/images/generated/nickel/nickel-wire-lab-measurement-illustrative-wide.avif",
-    mobileSrc: "/images/generated/nickel/nickel-wire-lab-measurement-illustrative-mobile.avif",
+    src: "/images/generated/hero-archetypes/nickel-wire-product-hero-wide.avif",
+    mobileSrc: "/images/generated/hero-archetypes/nickel-wire-product-hero-mobile.avif",
     alt: "Illustrative ultrafine nickel wire measurement scene with a precision instrument",
     caption: "Illustrative visual — not a measurement record, specification or product sample.",
     illustrative: true,
+    layout: "safe-left",
   },
   verification: {
-    src: "/images/generated/platform/asset-verification-chain-of-evidence-illustrative-wide.avif",
-    mobileSrc: "/images/generated/platform/asset-verification-chain-of-evidence-illustrative-mobile.avif",
+    src: "/images/generated/hero-archetypes/platform-emblem-hero-wide.avif",
+    mobileSrc: "/images/generated/hero-archetypes/platform-emblem-hero-mobile.avif",
     alt: "Illustrative chain-of-evidence workflow for an industrial material",
     caption: "Illustrative visual — no laboratory, provider or verification outcome is represented.",
     illustrative: true,
+    layout: "safe-left",
   },
   laboratory: {
     src: "/images/generated/platform/laboratory-inspection-materials-analysis-illustrative-wide.avif",
@@ -196,39 +228,44 @@ export const PAGE_IMAGE_LIBRARY: Readonly<Record<PageImageKey, PageImage>> = {
     illustrative: true,
   },
   custody: {
-    src: "/images/generated/platform/secure-custody-segregated-storage-illustrative-wide.avif",
-    mobileSrc: "/images/generated/platform/secure-custody-segregated-storage-illustrative-mobile.avif",
+    src: "/images/generated/hero-archetypes/vault-custody-hero-wide.avif",
+    mobileSrc: "/images/generated/hero-archetypes/vault-custody-hero-mobile.avif",
     alt: "Illustrative segregated industrial storage and inventory-control environment",
     caption: "Illustrative visual — not an actual ReserveChain facility or custody arrangement.",
     illustrative: true,
+    layout: "safe-left",
   },
   passport: {
-    src: "/images/generated/platform/digital-asset-passport-interface-demo-illustrative-wide.avif",
-    mobileSrc: "/images/generated/platform/digital-asset-passport-interface-demo-illustrative-mobile.avif",
+    src: "/images/generated/hero-archetypes/platform-dashboard-hero-wide.avif",
+    mobileSrc: "/images/generated/hero-archetypes/platform-dashboard-hero-mobile.avif",
     alt: "Illustrative Digital Asset Passport interface with evidence and status fields",
     caption: "Illustrative interface — not a live blockchain record or approved asset passport.",
     illustrative: true,
+    layout: "safe-left",
   },
   reserves: {
-    src: "/images/generated/platform/proof-of-reserves-reconciliation-demo-illustrative-wide.avif",
-    mobileSrc: "/images/generated/platform/proof-of-reserves-reconciliation-demo-illustrative-mobile.avif",
+    src: "/images/generated/hero-archetypes/platform-dashboard-hero-wide.avif",
+    mobileSrc: "/images/generated/hero-archetypes/platform-dashboard-hero-mobile.avif",
     alt: "Illustrative reserve-reconciliation interface with pending data states",
     caption: "Illustrative interface — no reserve amount, coverage or attestation is represented.",
     illustrative: true,
+    layout: "safe-left",
   },
   tokenization: {
-    src: "/images/generated/platform/tokenization-control-architecture-illustrative-wide.avif",
-    mobileSrc: "/images/generated/platform/tokenization-control-architecture-illustrative-mobile.avif",
+    src: "/images/generated/hero-archetypes/platform-emblem-hero-wide.avif",
+    mobileSrc: "/images/generated/hero-archetypes/platform-emblem-hero-mobile.avif",
     alt: "Illustrative controlled tokenization architecture connected to physical-asset records",
     caption: "Illustrative visual — tokenization is not active and no token terms are represented.",
     illustrative: true,
+    layout: "safe-left",
   },
   redemption: {
-    src: "/images/generated/platform/physical-redemption-logistics-workflow-illustrative-wide.avif",
-    mobileSrc: "/images/generated/platform/physical-redemption-logistics-workflow-illustrative-mobile.avif",
+    src: "/images/generated/hero-archetypes/vault-custody-hero-wide.avif",
+    mobileSrc: "/images/generated/hero-archetypes/vault-custody-hero-mobile.avif",
     alt: "Illustrative controlled logistics workflow for a possible future physical release",
     caption: "Illustrative visual — redemption, custody release and logistics are not active.",
     illustrative: true,
+    layout: "safe-left",
   },
   enterprise: {
     src: "/images/generated/enterprise/enterprise-rwa-infrastructure-illustrative-wide.avif",
@@ -252,11 +289,12 @@ export const PAGE_IMAGE_LIBRARY: Readonly<Record<PageImageKey, PageImage>> = {
     illustrative: true,
   },
   licensing: {
-    src: "/images/generated/enterprise/technology-licensing-white-label-illustrative-wide.avif",
-    mobileSrc: "/images/generated/enterprise/technology-licensing-white-label-illustrative-mobile.avif",
+    src: "/images/generated/hero-archetypes/platform-emblem-hero-wide.avif",
+    mobileSrc: "/images/generated/hero-archetypes/platform-emblem-hero-mobile.avif",
     alt: "Illustrative modular technology architecture for an enterprise implementation",
     caption: "Illustrative visual — no licensed deployment or client implementation is represented.",
     illustrative: true,
+    layout: "safe-left",
   },
   future: {
     src: "/images/generated/future-assets/future-precious-metals-illustrative-wide.avif",
@@ -314,7 +352,7 @@ export const PAGE_DEFINITIONS: readonly PageDefinition[] = [
     description:
       "Learn why ReserveChain is developing evidence-first infrastructure for industrial assets, controlled records and future digital participation.",
     eyebrow: "Company · Purpose and operating model",
-    heroTitle: "Industrial assets deserve infrastructure built around their evidence.",
+    heroTitle: "About ReserveChain",
     heroSummary:
       "ReserveChain is being developed to connect physical-asset identity, documentation and controlled digital records without treating tokenization as a substitute for proof.",
     sections: [
@@ -324,7 +362,7 @@ export const PAGE_DEFINITIONS: readonly PageDefinition[] = [
       s("present-stage", "Current stage", "ReserveChain is in Swiss pre-incorporation and prelaunch development. Corporate structure, service providers, legal documents and launch readiness remain subject to completion and final approval."),
     ],
     ctas: [cta("View development status", "/development-status"), cta("See how it works", "/platform/how-it-works", "secondary")],
-    image: "home",
+    image: "institutional",
   },
   {
     route: "/development-status",
@@ -346,7 +384,7 @@ export const PAGE_DEFINITIONS: readonly PageDefinition[] = [
       s("future-modules", "Tokenization, reserves and redemption", "Tokenization and redemption remain inactive. Proof of Reserves is an illustrative reconciliation interface awaiting approved inventory, token-program configuration and attestation arrangements."),
     ],
     ctas: [cta("Inspect platform architecture", "/platform/infrastructure"), cta("Read legal disclosures", "/legal", "secondary")],
-    image: "enterprise",
+    image: "dashboard",
   },
   {
     route: "/governance",
@@ -368,7 +406,7 @@ export const PAGE_DEFINITIONS: readonly PageDefinition[] = [
       s("auditability", "Append-only event history", "Normal admin controls do not edit historical events. The demonstration uses sequenced, hash-linked entries to show how material changes can remain attributable and tamper-evident."),
     ],
     ctas: [cta("Review the admin demonstration", "/admin"), cta("Open development status", "/development-status", "secondary")],
-    image: "enterprise",
+    image: "document",
   },
   {
     route: "/news",
@@ -389,7 +427,7 @@ export const PAGE_DEFINITIONS: readonly PageDefinition[] = [
       s("current-state", "No approved announcement is manufactured", "When the approved publication set is empty, the interface displays a transparent no-data state. Placeholder partnerships, audits, laboratories and launch dates are never substituted."),
     ],
     ctas: [cta("View project status", "/development-status"), cta("Browse resources", "/resources", "secondary")],
-    image: "enterprise",
+    image: "document",
   },
   {
     route: "/contact",
@@ -411,7 +449,7 @@ export const PAGE_DEFINITIONS: readonly PageDefinition[] = [
       s("fraud", "Verify channels first", "ReserveChain does not use this website to request token payments. Review the Anti-Fraud Notice before responding to messages that claim urgency, allocation or guaranteed access."),
     ],
     ctas: [cta("Read the Anti-Fraud Notice", "/legal/anti-fraud"), cta("Enterprise services", "/enterprise", "secondary")],
-    image: "enterprise",
+    image: "institutional",
   },
   {
     route: "/platform/how-it-works",
@@ -433,7 +471,7 @@ export const PAGE_DEFINITIONS: readonly PageDefinition[] = [
       s("participate-redeem", "8–9 · Participate and redeem", "Possible future participation and physical redemption remain eligibility-controlled, jurisdiction-dependent and inactive. Registration of interest does not advance a user through these stages."),
     ],
     ctas: [cta("Explore infrastructure", "/platform/infrastructure"), cta("Review initial programs", "/assets/initial-programs", "secondary")],
-    image: "home",
+    image: "verification",
   },
   {
     route: "/platform/infrastructure",
@@ -455,7 +493,7 @@ export const PAGE_DEFINITIONS: readonly PageDefinition[] = [
       s("access", "APIs, portals and reporting", "Role-aware interfaces provide public, participant, reviewer and administrative views. Production integrations, authentication and external services remain environment-configured dependencies."),
     ],
     ctas: [cta("Inspect the Registry demo", "/registry"), cta("Review technology boundaries", "/platform/technology", "secondary")],
-    image: "enterprise",
+    image: "dashboard",
   },
   {
     route: "/platform/technology",
@@ -477,7 +515,7 @@ export const PAGE_DEFINITIONS: readonly PageDefinition[] = [
       s("delivery", "Server-first delivery", "Public content favors server rendering, optimized media and minimal client code. Administrative and form interactions add validation, rate controls and secure persistence at write boundaries."),
     ],
     ctas: [cta("See security architecture", "/platform/security"), cta("Explore passports", "/platform/digital-asset-passports", "secondary")],
-    image: "tokenization",
+    image: "dashboard",
   },
   {
     route: "/platform/security",
@@ -631,7 +669,7 @@ export const PAGE_DEFINITIONS: readonly PageDefinition[] = [
       s("logistics", "Logistics and records", "Future packaging, transport, customs, insurance and receipt evidence would be program- and jurisdiction-specific. Completion would require reconciled documents and an auditable close event."),
     ],
     ctas: [cta("Preview the redemption portal", "/portal/redemption"), cta("Review risk disclosure", "/legal/risk-disclosure", "secondary")],
-    image: "redemption",
+    image: "custody",
   },
   {
     route: "/portal/redemption",
@@ -653,7 +691,7 @@ export const PAGE_DEFINITIONS: readonly PageDefinition[] = [
       s("support", "Escalation and history", "Participants would be able to view request history and route questions without altering controlled events. All current actions are disabled by feature flag."),
     ],
     ctas: [cta("Read the redemption framework", "/platform/redemption"), cta("Return to participant portal", "/portal", "secondary")],
-    image: "redemption",
+    image: "custody",
   },
   {
     route: "/assets",
@@ -697,7 +735,7 @@ export const PAGE_DEFINITIONS: readonly PageDefinition[] = [
       s("selection", "Review before enquiry", "Visitors can compare evidence structures and development dependencies before routing an institutional or enterprise enquiry. The directory contains no pricing or order controls."),
     ],
     ctas: [cta("View Copper Powder", "/assets/copper-powder"), cta("View Nickel Wire", "/assets/nickel-wire", "secondary")],
-    image: "home",
+    image: "institutional",
   },
   {
     route: "/assets/initial-programs",
@@ -719,7 +757,7 @@ export const PAGE_DEFINITIONS: readonly PageDefinition[] = [
       s("comparison", "Compare evidence, not promotional metrics", "The program view contains no price, supply, reserve amount, asset-to-token ratio or availability claim. Review focuses on field completeness and approval state."),
     ],
     ctas: [cta("Explore Copper structure", "/assets/copper-powder"), cta("Explore Nickel structure", "/assets/nickel-wire", "secondary")],
-    image: "home",
+    image: "institutional",
   },
   {
     route: "/assets/industrial-metals",
@@ -741,7 +779,7 @@ export const PAGE_DEFINITIONS: readonly PageDefinition[] = [
       s("scope", "Controlled program scope", "Copper Powder and Nickel Wire are the only initial material programs named in the brief. Any other industrial metal remains a future category unless formally added and approved."),
     ],
     ctas: [cta("Compare the programs", "/assets/initial-programs"), cta("Browse program directory", "/assets/programs", "secondary")],
-    image: "home",
+    image: "institutional",
   },
   {
     route: "/assets/copper-powder",
@@ -875,7 +913,7 @@ export const PAGE_DEFINITIONS: readonly PageDefinition[] = [
       s("risks", "Uncertainty remains material", "Program structure, timing, rights, restrictions, technology and availability may change or may not proceed. The risk disclosure explains development and possible future-program risks."),
     ],
     ctas: [cta("Review program overview", "/participation/overview"), cta("Join the waitlist", "/waitlist", "secondary")],
-    image: "home",
+    image: "institutional",
   },
   {
     route: "/participation/overview",
@@ -897,7 +935,7 @@ export const PAGE_DEFINITIONS: readonly PageDefinition[] = [
       s("decision", "No automatic progression", "Waitlist submission does not create priority or qualification. Any future invitation would require a separate review under then-current rules and documentation."),
     ],
     ctas: [cta("Check eligibility architecture", "/participation/eligibility"), cta("Read risk disclosure", "/legal/risk-disclosure", "secondary")],
-    image: "enterprise",
+    image: "institutional",
   },
   {
     route: "/participation/acquisition-process",
@@ -919,7 +957,7 @@ export const PAGE_DEFINITIONS: readonly PageDefinition[] = [
       s("future-action", "4 · Future execution stages", "Only after all approvals might documented payment, settlement and record-delivery steps become available. Methods, timing, quantities and technical delivery remain undefined and inactive."),
     ],
     ctas: [cta("Review eligibility controls", "/participation/eligibility"), cta("Register interest", "/waitlist", "secondary")],
-    image: "tokenization",
+    image: "institutional",
   },
   {
     route: "/participation/discount-methodology",
@@ -941,7 +979,7 @@ export const PAGE_DEFINITIONS: readonly PageDefinition[] = [
       s("no-reservation", "No reservation or reliance", "Waitlist registration does not preserve a percentage, price, method, allocation or eligibility. Users should not make decisions based on an illustrative concept."),
     ],
     ctas: [cta("Read the participation overview", "/participation/overview"), cta("Review risks", "/legal/risk-disclosure", "secondary")],
-    image: "enterprise",
+    image: "institutional",
   },
   {
     route: "/participation/eligibility",
@@ -963,7 +1001,7 @@ export const PAGE_DEFINITIONS: readonly PageDefinition[] = [
       s("decisions", "Controlled outcomes", "Possible states include information required, in review, approved, declined, expired or suspended. Decisions may be revisited when facts, rules or risk change."),
     ],
     ctas: [cta("Review jurisdiction posture", "/participation/restricted-jurisdictions"), cta("Join the waitlist", "/waitlist", "secondary")],
-    image: "verification",
+    image: "institutional",
   },
   {
     route: "/participation/restricted-jurisdictions",
@@ -985,7 +1023,7 @@ export const PAGE_DEFINITIONS: readonly PageDefinition[] = [
       s("changes", "Rules may change", "Jurisdiction posture can change with corporate structure, documentation, law, regulation or risk. A current website statement is not a future eligibility assurance."),
     ],
     ctas: [cta("Read legal disclosures", "/legal"), cta("Review eligibility architecture", "/participation/eligibility", "secondary")],
-    image: "enterprise",
+    image: "institutional",
   },
   {
     route: "/waitlist",
@@ -1007,7 +1045,7 @@ export const PAGE_DEFINITIONS: readonly PageDefinition[] = [
       s("receipt", "Neutral confirmation", "A successful submission says: “Your registration of interest has been received.” It does not communicate qualification, priority, reservation or acceptance."),
     ],
     ctas: [cta("Review participation overview", "/participation/overview"), cta("Read privacy information", "/legal/privacy", "secondary")],
-    image: "home",
+    image: "institutional",
   },
   {
     route: "/industrial-buyers",
@@ -1161,7 +1199,7 @@ export const PAGE_DEFINITIONS: readonly PageDefinition[] = [
       s("legal", "Legal and participation material", "Legal notices, risk disclosure, privacy, terms, restrictions and participation documents use separate approval controls and legal-review ownership."),
     ],
     ctas: [cta("Browse documentation", "/resources/documentation"), cta("Read legal disclosures", "/legal", "secondary")],
-    image: "enterprise",
+    image: "document",
   },
   {
     route: "/resources/documentation",
@@ -1183,7 +1221,7 @@ export const PAGE_DEFINITIONS: readonly PageDefinition[] = [
       s("translations", "Translation review", "Language variants are independent content records. Legal translations cannot inherit approval from English and remain unpublished until reviewed by an authorized legal owner."),
     ],
     ctas: [cta("Check Whitepaper status", "/resources/whitepaper"), cta("Browse resource hub", "/resources", "secondary")],
-    image: "passport",
+    image: "document",
   },
   {
     route: "/resources/whitepaper",
@@ -1205,7 +1243,7 @@ export const PAGE_DEFINITIONS: readonly PageDefinition[] = [
       s("notification", "Status notification", "Users may register for general updates without receiving priority, allocation or assurance that a whitepaper or program will launch."),
     ],
     ctas: [cta("Register for updates", "/waitlist"), cta("Browse documentation", "/resources/documentation", "secondary")],
-    image: "enterprise",
+    image: "document",
   },
   {
     route: "/resources/investor-presentation",
@@ -1227,7 +1265,7 @@ export const PAGE_DEFINITIONS: readonly PageDefinition[] = [
       s("participation", "No solicitation through the deck", "A future presentation will not override definitive documentation or eligibility controls. Registering interest remains non-binding."),
     ],
     ctas: [cta("Review development status", "/development-status"), cta("Register interest", "/waitlist", "secondary")],
-    image: "enterprise",
+    image: "document",
   },
   {
     route: "/resources/faq",
@@ -1249,7 +1287,7 @@ export const PAGE_DEFINITIONS: readonly PageDefinition[] = [
       s("enterprise", "Enterprise and support", "Organizations can understand the proposed engagement path, data requirements, module maturity and how to route an enquiry securely."),
     ],
     ctas: [cta("Browse documentation", "/resources/documentation"), cta("Contact support", "/support", "secondary")],
-    image: "passport",
+    image: "document",
   },
   {
     route: "/legal/risk-disclosure",
@@ -1272,7 +1310,7 @@ export const PAGE_DEFINITIONS: readonly PageDefinition[] = [
       s("future", "Possible future participation risk", "If a program is ever approved, transfer, liquidity, loss, settlement, custody and redemption risks may apply. No current token, return, ownership right or exit is promised."),
     ],
     ctas: [cta("Read legal hub", "/legal"), cta("Review development status", "/development-status", "secondary")],
-    image: "verification",
+    image: "document",
   },
   {
     route: "/legal/anti-fraud",
@@ -1294,7 +1332,7 @@ export const PAGE_DEFINITIONS: readonly PageDefinition[] = [
       s("report", "Preserve and report", "Do not engage further or send funds. Preserve headers, URLs, wallet addresses and screenshots, then route a report through the approved support channel and relevant authorities where appropriate."),
     ],
     ctas: [cta("Contact support", "/support"), cta("Read Security architecture", "/platform/security", "secondary")],
-    image: "verification",
+    image: "document",
   },
   {
     route: "/legal",
@@ -1317,7 +1355,7 @@ export const PAGE_DEFINITIONS: readonly PageDefinition[] = [
       s("third-parties", "Third-party and asset information", "Future provider or asset information may originate from controlled external sources. Publication must identify limitations and does not eliminate independent review."),
     ],
     ctas: [cta("Read risk disclosure", "/legal/risk-disclosure"), cta("Review Terms", "/legal/terms", "secondary")],
-    image: "enterprise",
+    image: "document",
   },
   {
     route: "/legal/privacy",
@@ -1340,7 +1378,7 @@ export const PAGE_DEFINITIONS: readonly PageDefinition[] = [
       s("translations", "Language control", "English is the working legal source. Spanish and Italian legal text remains English fallback until a separately reviewed translation is approved for publication."),
     ],
     ctas: [cta("Read legal hub", "/legal"), cta("Contact privacy support", "/contact", "secondary")],
-    image: "enterprise",
+    image: "document",
   },
   {
     route: "/legal/terms",
@@ -1363,7 +1401,7 @@ export const PAGE_DEFINITIONS: readonly PageDefinition[] = [
       s("changes", "Availability and changes", "Pages, features and information may change, be withdrawn or remain unavailable. Portal and transaction functions are inactive unless expressly activated under approved terms."),
     ],
     ctas: [cta("Read privacy notice", "/legal/privacy"), cta("View Anti-Fraud Notice", "/legal/anti-fraud", "secondary")],
-    image: "enterprise",
+    image: "document",
   },
   {
     route: "/support",
@@ -1385,7 +1423,7 @@ export const PAGE_DEFINITIONS: readonly PageDefinition[] = [
       s("requests", "Route a request", "Use the Contact form with the minimum necessary context. Receipt does not promise a response time, operational service or future program access."),
     ],
     ctas: [cta("Browse FAQ", "/resources/faq"), cta("Submit an enquiry", "/contact", "secondary")],
-    image: "enterprise",
+    image: "institutional",
   },
   {
     route: "/portal",
@@ -1407,7 +1445,7 @@ export const PAGE_DEFINITIONS: readonly PageDefinition[] = [
       s("future", "Inactive future modules", "Holdings, transactions and redemption access remain disabled behind feature flags. Activation would require legal, compliance, asset and technical approvals."),
     ],
     ctas: [cta("Review participation status", "/participation/overview"), cta("Preview redemption architecture", "/portal/redemption", "secondary")],
-    image: "passport",
+    image: "dashboard",
   },
   {
     route: "/registry",
@@ -1428,7 +1466,7 @@ export const PAGE_DEFINITIONS: readonly PageDefinition[] = [
       s("relationships", "Connected evidence surfaces", "Record detail links to documents, timeline, verification and custody histories, reserve state and a local illustrative Passport drawn from the same source."),
     ],
     ctas: [cta("Open Copper demo record", "/registry/assets/RC-DEMO-CU-001"), cta("Open Nickel demo record", "/registry/assets/RC-DEMO-NI-001", "secondary")],
-    image: "passport",
+    image: "dashboard",
   },
   {
     route: "/registry/assets/[assetId]",
@@ -1449,7 +1487,7 @@ export const PAGE_DEFINITIONS: readonly PageDefinition[] = [
       s("timeline", "Publication and audit timeline", "Events show creation, review, approval and publication transitions in sequence. Demo history illustrates governance without claiming production immutability."),
     ],
     ctas: [cta("Open linked Passport", "/passports/RC-DAP-DEMO-CU-001"), cta("Return to Registry", "/registry", "secondary")],
-    image: "passport",
+    image: "dashboard",
   },
   {
     route: "/passports/[passportId]",
@@ -1491,7 +1529,7 @@ export const PAGE_DEFINITIONS: readonly PageDefinition[] = [
       s("flags", "Feature and mode controls", "Portal, redemption, tokenization, reserve and admin visibility remain environment-aware feature flags with safe inactive defaults."),
     ],
     ctas: [cta("Open public Registry", "/registry"), cta("View governance model", "/governance", "secondary")],
-    image: "enterprise",
+    image: "dashboard",
   },
   {
     route: "/maintenance",
@@ -1511,7 +1549,7 @@ export const PAGE_DEFINITIONS: readonly PageDefinition[] = [
       s("security", "Safe diagnostics", "Public messaging omits stack traces, provider details, secrets and internal identifiers while retaining an incident reference where approved."),
     ],
     ctas: [cta("Review legal status", "/legal"), cta("Contact support", "/support", "secondary")],
-    image: "enterprise",
+    image: "institutional",
   },
 ] as const;
 
@@ -1539,8 +1577,9 @@ const dynamicRouteMatches = (template: string, route: string): boolean => {
 export const getPageDefinition = (route: string): PageDefinition | undefined =>
   PAGE_DEFINITIONS.find((page) => dynamicRouteMatches(page.route, route));
 
-export const getPageImage = (page: Pick<PageDefinition, "image">): PageImage =>
-  PAGE_IMAGE_LIBRARY[page.image];
+export const getPageImage = (
+  page: Pick<PageDefinition, "image" | "route">,
+): PageImage => PAGE_IMAGE_LIBRARY[page.image];
 
 /**
  * Intended for QA scripts and tests. It throws on content drift rather than

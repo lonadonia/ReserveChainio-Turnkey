@@ -35,23 +35,28 @@ import {
 const trustPillars = [
   {
     icon: Fingerprint,
-    title: "Identity & provenance",
-    body: "Physical identity, source relationships and controlled record history are kept upstream of digital representation.",
+    title: "Physical identity",
+    body: "Asset identity and provenance begin before any digital projection.",
   },
   {
     icon: ScanSearch,
     title: "Independent evidence",
-    body: "Verification records remain separate from editorial publication, with pending inputs visible instead of inferred.",
+    body: "Sources and review decisions remain attributable and separate.",
   },
   {
     icon: LockKeyhole,
-    title: "Custody controls",
-    body: "A planned segregation and chain-of-custody model preserves identifiers, movements and release dependencies.",
+    title: "Custody framework",
+    body: "Planned segregation and release controls preserve identifier continuity.",
+  },
+  {
+    icon: FileKey2,
+    title: "Digital Asset Passports",
+    body: "Approved fields, documents and limitations travel together.",
   },
   {
     icon: Database,
-    title: "Canonical records",
-    body: "Registry, Passport, reserve preview and program pages project from the same status-controlled source.",
+    title: "Controlled reconciliation",
+    body: "Reserve views inherit source state instead of inferring certainty.",
   },
 ] as const;
 
@@ -89,7 +94,7 @@ const futureCategories = [
 ] as const;
 
 const developmentPreview = [
-  ["Public experience", "in_progress"],
+  ["Public working draft", "completed"],
   ["Canonical data layer", "completed"],
   ["Asset onboarding", "awaiting_information"],
   ["Independent verification", "planned"],
@@ -114,15 +119,15 @@ export function HomePage() {
   );
 
   return (
-    <>
+    <div className="home-page">
       <section className="hero">
         <picture className="hero__media">
           <source
             media="(max-width: 640px)"
-            srcSet="/images/generated/home/reservechain-home-industrial-rwa-hero-mobile.avif"
+            srcSet="/images/generated/hero-archetypes/ecosystem-multi-asset-hero-mobile.avif"
           />
           <img
-            src="/images/generated/home/reservechain-home-industrial-rwa-hero-wide.avif"
+            src="/images/generated/hero-archetypes/ecosystem-multi-asset-hero-wide.avif"
             alt=""
             width="1920"
             height="1080"
@@ -132,7 +137,7 @@ export function HomePage() {
         <div className="container hero__grid">
           <div className="hero__content">
             <span className="eyebrow">
-              Institutional industrial-asset infrastructure
+              Building evidence infrastructure for real-world assets
             </span>
             <h1>
               Physical assets first.{" "}
@@ -160,55 +165,44 @@ export function HomePage() {
               <span className="badge">Swiss pre-incorporation</span>
             </div>
           </div>
-          <aside className="hero__aside">
-            <div className="hero__aside-card">
-              <h2>Evidence gate</h2>
-              <div className="process">
-                {[
-                  ["Physical identity", "Defined before publication"],
-                  ["Source evidence", "Reviewed independently"],
-                  ["Controlled record", "Approved by scope"],
-                  ["Digital projection", "Inherits every limitation"],
-                ].map(([title, body]) => (
-                  <article className="process__step" key={title}>
-                    <h3>{title}</h3>
-                    <p>{body}</p>
-                  </article>
-                ))}
-              </div>
-            </div>
-          </aside>
         </div>
+        <p className="hero__caption">
+          Illustrative multi-asset composition — not evidence of assets,
+          reserves, custody or availability.
+        </p>
       </section>
 
-      <section className="section-compact">
-        <div className="container">
-          <DisclosurePanel />
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container">
-          <SectionHeading
-            eyebrow="Chain of trust"
-            title="Infrastructure designed around what can be evidenced."
-            description="ReserveChain keeps physical identity, verification, custody and publication states distinct. A polished interface never upgrades a pending record into a claim."
-          />
-          <div className="grid grid-4">
-            {trustPillars.map(({ icon: Icon, title, body }) => (
-              <article className="card interactive-card" key={title}>
-                <span className="card__icon">
-                  <Icon aria-hidden="true" />
-                </span>
-                <h3>{title}</h3>
+      <section className="hero-trust" aria-label="ReserveChain trust architecture">
+        <div className="container hero-trust__grid">
+          {trustPillars.map(({ icon: Icon, title, body }) => (
+            <article className="hero-trust__item" key={title}>
+              <span className="hero-trust__icon">
+                <Icon aria-hidden="true" />
+              </span>
+              <div>
+                <h2>{title}</h2>
                 <p>{body}</p>
-              </article>
-            ))}
-          </div>
+              </div>
+            </article>
+          ))}
+        </div>
+        <div className="container hero-trust__status">
+          <span>Two illustrative initial material programs</span>
+          <span>One canonical record architecture</span>
+          <span>Prelaunch controls visible by design</span>
+          <Link href="/development-status">
+            View platform status <ArrowRight size={14} aria-hidden="true" />
+          </Link>
         </div>
       </section>
 
-      <section className="section surface-band">
+      <section className="section-compact home-submodule">
+        <div className="container">
+          <DisclosurePanel compact />
+        </div>
+      </section>
+
+      <section className="section surface-band home-composite">
         <div className="container">
           <SectionHeading
             eyebrow="Initial asset programs"
@@ -221,166 +215,183 @@ export function HomePage() {
               <ProgramCard program={program} key={program.id} />
             ))}
           </div>
+          <div className="home-submodule">
+            <SectionHeading
+              eyebrow="Physical to digital"
+              title="Tokenization is downstream of evidence."
+              description="The lifecycle makes dependencies visible. Proposed participation and redemption cannot become active until the upstream legal, asset, evidence and custody controls are approved."
+            />
+            <Lifecycle />
+          </div>
         </div>
       </section>
 
-      <section className="section">
+      <section
+        className="section home-evidence-composite"
+        aria-label="Evidence applications"
+      >
         <div className="container">
-          <SectionHeading
-            eyebrow="Physical to digital"
-            title="Tokenization is downstream of evidence."
-            description="The lifecycle makes dependencies visible. Proposed participation and redemption cannot become active until the upstream legal, asset, evidence and custody controls are approved."
-          />
-          <Lifecycle />
-        </div>
-      </section>
-
-      <section className="section surface-band">
-        <div className="container">
-          <SectionHeading
-            eyebrow="Digital Asset Passport"
-            title="One identity, with every limitation attached."
-            description="The sample Passport links technical structure, documents and status history without implying a certificate, live blockchain record or approved reserve."
-          />
-          <DemoDataBanner />
-          {copperPassport ? (
-            <div className="dashboard" style={{ marginTop: "1rem" }}>
-              <header className="dashboard__header">
-                <div>
-                  <span className="eyebrow">Illustrative public projection</span>
-                  <h2 className="dashboard__title">
-                    {copperPassport.passportId}
-                  </h2>
-                </div>
-                <StatusBadge status={copperPassport.evidenceState} />
-              </header>
-              <div className="dashboard__body">
-                <div className="dashboard-grid">
-                  <article className="dashboard-panel">
-                    <h3>Identity hierarchy</h3>
-                    <dl className="record-list">
-                      <div>
-                        <dt>Asset ID</dt>
-                        <dd className="mono">{copperPassport.assetId}</dd>
-                      </div>
-                      <div>
-                        <dt>Lot</dt>
-                        <dd className="mono">{copperPassport.lotId}</dd>
-                      </div>
-                      <div>
-                        <dt>Batch</dt>
-                        <dd className="mono">{copperPassport.batchId}</dd>
-                      </div>
-                      <div>
-                        <dt>Container</dt>
-                        <dd className="mono">{copperPassport.containerId}</dd>
-                      </div>
-                    </dl>
-                  </article>
-                  <article className="dashboard-panel">
-                    <h3>Evidence sections</h3>
-                    <div className="status-stack">
-                      {copperPassport.sections.slice(0, 6).map((section) => (
-                        <div className="status-row" key={section.key}>
-                          <span>{section.label}</span>
-                          <StatusBadge status={section.evidenceState} />
-                        </div>
-                      ))}
+          <div className="home-composite">
+            <div className="home-submodule">
+              <SectionHeading
+                eyebrow="Digital Asset Passport"
+                title="One identity, with every limitation attached."
+                description="The sample Passport links technical structure, documents and status history without implying a certificate, live blockchain record or approved reserve."
+              />
+              <DemoDataBanner />
+              {copperPassport ? (
+                <div className="dashboard" style={{ marginTop: "1rem" }}>
+                  <header className="dashboard__header">
+                    <div>
+                      <span className="eyebrow">
+                        Illustrative public projection
+                      </span>
+                      <h2 className="dashboard__title">
+                        {copperPassport.passportId}
+                      </h2>
                     </div>
+                    <StatusBadge status={copperPassport.evidenceState} />
+                  </header>
+                  <div className="dashboard__body">
+                    <div className="dashboard-grid">
+                      <article className="dashboard-panel">
+                        <h3>Identity hierarchy</h3>
+                        <dl className="record-list">
+                          <div>
+                            <dt>Asset ID</dt>
+                            <dd className="mono">{copperPassport.assetId}</dd>
+                          </div>
+                          <div>
+                            <dt>Lot</dt>
+                            <dd className="mono">{copperPassport.lotId}</dd>
+                          </div>
+                          <div>
+                            <dt>Batch</dt>
+                            <dd className="mono">{copperPassport.batchId}</dd>
+                          </div>
+                          <div>
+                            <dt>Container</dt>
+                            <dd className="mono">
+                              {copperPassport.containerId}
+                            </dd>
+                          </div>
+                        </dl>
+                      </article>
+                      <article className="dashboard-panel">
+                        <h3>Evidence sections</h3>
+                        <div className="status-stack">
+                          {copperPassport.sections.slice(0, 6).map((section) => (
+                            <div className="status-row" key={section.key}>
+                              <span>{section.label}</span>
+                              <StatusBadge status={section.evidenceState} />
+                            </div>
+                          ))}
+                        </div>
+                        <Link
+                          className="card__link"
+                          href={`/passports/${copperPassport.passportId}`}
+                        >
+                          Open Passport{" "}
+                          <ArrowRight size={15} aria-hidden="true" />
+                        </Link>
+                      </article>
+                    </div>
+                  </div>
+                </div>
+              ) : null}
+            </div>
+
+            <div className="home-submodule">
+              <SectionHeading
+                eyebrow="Public Asset Registry"
+                title="Searchable identities, not unsupported inventory."
+                description="Two illustrative records demonstrate the final information architecture. Both expose pending verification, custody and reserve states from the canonical source."
+              />
+              <DemoDataBanner />
+              <div
+                className="data-table-wrap"
+                style={{ marginTop: "1rem" }}
+                role="region"
+                aria-label="Illustrative public asset registry records"
+                tabIndex={0}
+              >
+                <table className="data-table">
+                  <caption className="sr-only">
+                    Illustrative public asset registry records and controlled
+                    evidence states
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th>Asset ID</th>
+                      <th>Program</th>
+                      <th>Record</th>
+                      <th>Verification</th>
+                      <th>Custody</th>
+                      <th>Publication</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {registryRecords.map((record) => (
+                      <tr key={record.id}>
+                        <td>
+                          <Link
+                            className="mono"
+                            href={`/registry/assets/${record.assetId}`}
+                          >
+                            {record.assetId}
+                          </Link>
+                        </td>
+                        <td>{record.programName}</td>
+                        <td>{record.recordType.replaceAll("_", " ")}</td>
+                        <td>
+                          <StatusBadge status={record.verificationState} />
+                        </td>
+                        <td>
+                          <StatusBadge status={record.custodyState} />
+                        </td>
+                        <td>
+                          <StatusBadge status={record.publicationState} />
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <div className="mobile-data-list">
+                {registryRecords.map((record) => (
+                  <article className="card" key={`mobile-${record.id}`}>
+                    <span className="eyebrow">
+                      {record.recordType.replaceAll("_", " ")}
+                    </span>
+                    <h3 className="mono">{record.assetId}</h3>
+                    <p>{record.programName}</p>
+                    <StatusBadge status={record.verificationState} />
                     <Link
                       className="card__link"
-                      href={`/passports/${copperPassport.passportId}`}
+                      href={`/registry/assets/${record.assetId}`}
                     >
-                      Open Passport <ArrowRight size={15} aria-hidden="true" />
+                      Open record <ArrowRight size={15} aria-hidden="true" />
                     </Link>
                   </article>
-                </div>
+                ))}
               </div>
             </div>
-          ) : null}
-        </div>
-      </section>
 
-      <section className="section">
-        <div className="container">
-          <SectionHeading
-            eyebrow="Public Asset Registry"
-            title="Searchable identities, not unsupported inventory."
-            description="Two illustrative records demonstrate the final information architecture. Both expose pending verification, custody and reserve states from the canonical source."
-          />
-          <DemoDataBanner />
-          <div className="data-table-wrap" style={{ marginTop: "1rem" }}>
-            <table className="data-table">
-              <thead>
-                <tr>
-                  <th>Asset ID</th>
-                  <th>Program</th>
-                  <th>Record</th>
-                  <th>Verification</th>
-                  <th>Custody</th>
-                  <th>Publication</th>
-                </tr>
-              </thead>
-              <tbody>
-                {registryRecords.map((record) => (
-                  <tr key={record.id}>
-                    <td>
-                      <Link
-                        className="mono"
-                        href={`/registry/assets/${record.assetId}`}
-                      >
-                        {record.assetId}
-                      </Link>
-                    </td>
-                    <td>{record.programName}</td>
-                    <td>{record.recordType.replaceAll("_", " ")}</td>
-                    <td>
-                      <StatusBadge status={record.verificationState} />
-                    </td>
-                    <td>
-                      <StatusBadge status={record.custodyState} />
-                    </td>
-                    <td>
-                      <StatusBadge status={record.publicationState} />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <div className="mobile-data-list">
-            {registryRecords.map((record) => (
-              <article className="card" key={`mobile-${record.id}`}>
-                <span className="eyebrow">{record.recordType.replaceAll("_", " ")}</span>
-                <h3 className="mono">{record.assetId}</h3>
-                <p>{record.programName}</p>
-                <StatusBadge status={record.verificationState} />
-                <Link
-                  className="card__link"
-                  href={`/registry/assets/${record.assetId}`}
-                >
-                  Open record <ArrowRight size={15} aria-hidden="true" />
-                </Link>
-              </article>
-            ))}
+            {copperReserve ? (
+              <div className="home-submodule">
+                <SectionHeading
+                  eyebrow="Proof of Reserves"
+                  title="A reconciliation model that starts empty."
+                  description="No invented inventory, token supply or coverage ratio is used to decorate this preview. Approved source data is a hard dependency."
+                />
+                <ReserveSnapshot snapshot={copperReserve} compact />
+              </div>
+            ) : null}
           </div>
         </div>
       </section>
 
-      {copperReserve ? (
-        <section className="section surface-band">
-          <div className="container">
-            <SectionHeading
-              eyebrow="Proof of Reserves"
-              title="A reconciliation model that starts empty."
-              description="No invented inventory, token supply or coverage ratio is used to decorate this preview. Approved source data is a hard dependency."
-            />
-            <ReserveSnapshot snapshot={copperReserve} />
-          </div>
-        </section>
-      ) : null}
-
-      <section className="section">
+      <section className="section surface-band home-composite">
         <div className="container">
           <SectionHeading
             eyebrow="Verification & custody"
@@ -433,45 +444,42 @@ export function HomePage() {
               </Link>
             </article>
           </div>
-        </div>
-      </section>
-
-      <section className="section surface-band">
-        <div className="container">
-          <SectionHeading
-            eyebrow="Future categories"
-            title="Extensible by evidence model, never by visual suggestion."
-            description="Every future category is a prelaunch concept. Category-specific ownership, identity, valuation, custody and rights structures would be required before onboarding."
-          />
-          <div className="gallery-grid">
-            {futureCategories.map((category) => (
-              <Link
-                className="gallery-card"
-                href="/assets/future-categories"
-                key={category.title}
-              >
-                <img
-                  src={category.image}
-                  alt={`Illustrative future category concept: ${category.title}`}
-                  width="960"
-                  height="1200"
-                  loading="lazy"
-                />
-                <div className="gallery-card__overlay">
-                  <StatusBadge
-                    status="planned"
-                    label="Future category / pre-launch"
+          <div className="home-submodule">
+            <SectionHeading
+              eyebrow="Future categories"
+              title="Extensible by evidence model, never by visual suggestion."
+              description="Every future category is a prelaunch concept. Category-specific ownership, identity, valuation, custody and rights structures would be required before onboarding."
+            />
+            <div className="gallery-grid">
+              {futureCategories.map((category) => (
+                <Link
+                  className="gallery-card"
+                  href="/assets/future-categories"
+                  key={category.title}
+                >
+                  <img
+                    src={category.image}
+                    alt={`Illustrative future category concept: ${category.title}`}
+                    width="960"
+                    height="1200"
+                    loading="lazy"
                   />
-                  <h3>{category.title}</h3>
-                  <p>No active asset program.</p>
-                </div>
-              </Link>
-            ))}
+                  <div className="gallery-card__overlay">
+                    <StatusBadge
+                      status="planned"
+                      label="Future category / pre-launch"
+                    />
+                    <h3>{category.title}</h3>
+                    <p>No active asset program.</p>
+                  </div>
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="section">
+      <section className="section home-readiness-composite">
         <div className="container">
           <SectionHeading
             eyebrow="Enterprise infrastructure"
@@ -511,61 +519,56 @@ export function HomePage() {
               </article>
             ))}
           </div>
-        </div>
-      </section>
+          <div className="home-submodule home-readiness__development">
+            <SectionHeading
+              eyebrow="Corporate development"
+              title="Progress is reported by workstream."
+              description="Completed foundation work is kept distinct from production readiness and from dependencies that require approved information or counterparties."
+            />
+            <div className="dashboard-grid">
+              <article className="dashboard-panel">
+                <h3>Status overview</h3>
+                <div className="status-stack">
+                  {developmentPreview.map(([label, status]) => (
+                    <div className="status-row" key={label}>
+                      <span>{label}</span>
+                      <StatusBadge status={status} />
+                    </div>
+                  ))}
+                </div>
+                <Link className="card__link" href="/development-status">
+                  Open full status dashboard{" "}
+                  <ArrowRight size={15} aria-hidden="true" />
+                </Link>
+              </article>
+              <article className="dashboard-panel">
+                <h3>Illustrative publication workflow</h3>
+                <AuditTimeline events={copperAudit} />
+              </article>
+            </div>
+          </div>
 
-      <section className="section surface-band">
-        <div className="container">
-          <SectionHeading
-            eyebrow="Corporate development"
-            title="Progress is reported by workstream."
-            description="Completed foundation work is kept distinct from production readiness and from dependencies that require approved information or counterparties."
-          />
-          <div className="dashboard-grid">
-            <article className="dashboard-panel">
-              <h3>Status overview</h3>
-              <div className="status-stack">
-                {developmentPreview.map(([label, status]) => (
-                  <div className="status-row" key={label}>
-                    <span>{label}</span>
-                    <StatusBadge status={status} />
-                  </div>
-                ))}
-              </div>
-              <Link className="card__link" href="/development-status">
-                Open full status dashboard{" "}
-                <ArrowRight size={15} aria-hidden="true" />
+          <div className="home-submodule home-readiness__documents">
+            <SectionHeading
+              eyebrow="Controlled documentation"
+              title="Unavailable material is labeled, not fabricated."
+              description="The resource and evidence libraries distinguish a prepared interface from an approved document set."
+            />
+            <div className="grid grid-2">
+              {documents.map((document) => (
+                <DocumentCard document={document} key={document.id} />
+              ))}
+            </div>
+            <div style={{ marginTop: "1.5rem" }}>
+              <Link className="button button-secondary" href="/resources">
+                Browse resources
               </Link>
-            </article>
-            <article className="dashboard-panel">
-              <h3>Illustrative publication workflow</h3>
-              <AuditTimeline events={copperAudit} />
-            </article>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="section">
-        <div className="container">
-          <SectionHeading
-            eyebrow="Controlled documentation"
-            title="Unavailable material is labeled, not fabricated."
-            description="The resource and evidence libraries distinguish a prepared interface from an approved document set."
-          />
-          <div className="grid grid-2">
-            {documents.map((document) => (
-              <DocumentCard document={document} key={document.id} />
-            ))}
-          </div>
-          <div style={{ marginTop: "1.5rem" }}>
-            <Link className="button button-secondary" href="/resources">
-              Browse resources
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="section surface-band">
+      <section className="section-compact surface-band home-composite">
         <div className="container">
           <CtaBlock
             eyebrow="Early participation"
@@ -579,6 +582,6 @@ export function HomePage() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

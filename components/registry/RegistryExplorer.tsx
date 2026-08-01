@@ -153,8 +153,17 @@ export function RegistryExplorer({ records }: RegistryExplorerProps) {
 
       {filtered.length > 0 ? (
         <>
-          <div className="data-table-wrap">
+          <div
+            className="data-table-wrap"
+            role="region"
+            aria-label="Filtered public registry records"
+            tabIndex={0}
+          >
             <table className="data-table">
+              <caption className="sr-only">
+                Filtered illustrative registry records and controlled status
+                fields
+              </caption>
               <thead>
                 <tr>
                   <th>Asset ID</th>
