@@ -14,6 +14,7 @@ import {
 
 import { AuditTimeline } from "@/components/ui/AuditTimeline";
 import { CtaBlock } from "@/components/ui/CtaBlock";
+import { PageMediaStory } from "@/components/ui/PageMediaStory";
 import { DemoDataBanner } from "@/components/ui/DemoDataBanner";
 import { DisclosurePanel } from "@/components/ui/DisclosurePanel";
 import { DocumentCard } from "@/components/ui/DocumentCard";
@@ -22,6 +23,7 @@ import { ProgramCard } from "@/components/ui/ProgramCard";
 import { ReserveSnapshot } from "@/components/ui/ReserveSnapshot";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { StatusBadge } from "@/components/ui/StatusBadge";
+import { getPageDefinition } from "@/lib/content/pages";
 import {
   CANONICAL_IDS,
   assetPrograms,
@@ -31,6 +33,8 @@ import {
   registryRecords,
   reserveSnapshots,
 } from "@/lib/data/canonical";
+
+const page = getPageDefinition("/")!;
 
 const trustPillars = [
   {
@@ -124,10 +128,20 @@ export function HomePage() {
         <picture className="hero__media">
           <source
             media="(max-width: 640px)"
+            type="image/avif"
             srcSet="/images/generated/hero-archetypes/ecosystem-multi-asset-hero-mobile.avif"
           />
+          <source
+            media="(max-width: 640px)"
+            type="image/webp"
+            srcSet="/images/generated/hero-archetypes/ecosystem-multi-asset-hero-mobile.webp"
+          />
+          <source
+            type="image/avif"
+            srcSet="/images/generated/hero-archetypes/ecosystem-multi-asset-hero-wide.avif"
+          />
           <img
-            src="/images/generated/hero-archetypes/ecosystem-multi-asset-hero-wide.avif"
+            src="/images/generated/hero-archetypes/ecosystem-multi-asset-hero-wide.webp"
             alt=""
             width="1920"
             height="1080"
@@ -478,6 +492,8 @@ export function HomePage() {
           </div>
         </div>
       </section>
+
+      <PageMediaStory page={page} />
 
       <section className="section home-readiness-composite">
         <div className="container">

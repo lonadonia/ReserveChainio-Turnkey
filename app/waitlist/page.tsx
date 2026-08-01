@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { WaitlistForm } from "@/components/forms/WaitlistForm";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { DisclosurePanel } from "@/components/ui/DisclosurePanel";
+import { PageMediaStory } from "@/components/ui/PageMediaStory";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import {
@@ -26,15 +27,27 @@ export default function WaitlistPage() {
   }
 
   const image = getPageImage(page);
+  const mobileWebp = image.mobileSrc.replace(/\.avif$/i, ".webp");
+  const desktopWebp = image.src.replace(/\.avif$/i, ".webp");
 
   return (
     <>
       <section className="page-hero page-hero--safe-left waitlist-hero">
         <figure className="page-hero__media waitlist-hero__media">
           <picture>
-            <source media="(max-width: 640px)" srcSet={image.mobileSrc} />
+            <source
+              media="(max-width: 640px)"
+              type="image/avif"
+              srcSet={image.mobileSrc}
+            />
+            <source
+              media="(max-width: 640px)"
+              type="image/webp"
+              srcSet={mobileWebp}
+            />
+            <source type="image/avif" srcSet={image.src} />
             <img
-              src={image.src}
+              src={desktopWebp}
               alt={image.alt}
               width="1920"
               height="1080"
@@ -140,6 +153,8 @@ export default function WaitlistPage() {
           </div>
         </div>
       </section>
+
+      <PageMediaStory page={page} />
     </>
   );
 }

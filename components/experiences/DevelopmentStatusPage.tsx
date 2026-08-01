@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 
 import { CtaBlock } from "@/components/ui/CtaBlock";
 import { PageHero } from "@/components/ui/PageHero";
+import { PageMediaStory } from "@/components/ui/PageMediaStory";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import type { PageDefinition, PageImage } from "@/lib/content/pages";
@@ -104,6 +105,8 @@ export function DevelopmentStatusPage({
           </div>
         </div>
       </section>
+
+      <PageMediaStory page={page} />
 
       <section className="section-compact surface-band">
         <div className="container">

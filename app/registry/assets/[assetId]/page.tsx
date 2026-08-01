@@ -64,6 +64,14 @@ export default async function AssetRecordPage({
   const technical = Object.entries(bundle.batch.technicalSchema).filter(
     ([key]) => key !== "schemaType",
   );
+  const materialImageStem =
+    bundle.registryRecord.materialKind === "copper_powder"
+      ? "/images/generated/copper/copper-powder-macro-illustrative"
+      : "/images/generated/nickel/nickel-wire-lab-measurement-illustrative";
+  const materialLabel =
+    bundle.registryRecord.materialKind === "copper_powder"
+      ? "Illustrative copper powder context"
+      : "Illustrative nickel wire context";
 
   return (
     <>
@@ -126,6 +134,39 @@ export default async function AssetRecordPage({
               </div>
             </article>
           </div>
+          <figure className="record-material-context">
+            <picture>
+              <source
+                media="(max-width: 640px)"
+                type="image/avif"
+                srcSet={`${materialImageStem}-mobile.avif`}
+              />
+              <source
+                media="(max-width: 640px)"
+                type="image/webp"
+                srcSet={`${materialImageStem}-mobile.webp`}
+              />
+              <source
+                type="image/avif"
+                srcSet={`${materialImageStem}-wide.avif`}
+              />
+              <img
+                src={`${materialImageStem}-wide.webp`}
+                alt={materialLabel}
+                width="1920"
+                height="1080"
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>
+              <span>Illustrative material context</span>
+              <strong>{materialLabel}</strong>
+              <small>
+                Visual context only; not Registry evidence, a specification,
+                ownership record or verification result.
+              </small>
+            </figcaption>
+          </figure>
         </div>
       </section>
 

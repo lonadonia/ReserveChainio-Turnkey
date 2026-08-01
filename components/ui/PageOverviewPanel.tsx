@@ -1,4 +1,3 @@
-/* eslint-disable @next/next/no-img-element -- Supporting media uses pre-cropped local AVIF assets. */
 import type { LucideIcon } from "lucide-react";
 import {
   BadgeCheck,
@@ -46,24 +45,34 @@ const ICONS_BY_KIND: Readonly<Partial<Record<PageKind, readonly LucideIcon[]>>> 
 };
 
 const ROUTE_MEDIA: Readonly<Record<string, string>> = {
-  "/about": "/images/generated/home/reservechain-home-industrial-rwa-hero-card.avif",
-  "/governance": "/images/generated/platform/asset-verification-chain-of-evidence-illustrative-card.avif",
-  "/platform/how-it-works": "/images/generated/platform/asset-verification-chain-of-evidence-illustrative-card.avif",
-  "/platform/infrastructure": "/images/generated/enterprise/enterprise-rwa-infrastructure-illustrative-card.avif",
-  "/platform/technology": "/images/generated/platform/tokenization-control-architecture-illustrative-card.avif",
-  "/platform/security": "/images/generated/platform/digital-asset-passport-interface-demo-illustrative-card.avif",
-  "/platform/verification": "/images/generated/platform/laboratory-inspection-materials-analysis-illustrative-card.avif",
-  "/platform/custody": "/images/generated/platform/secure-custody-segregated-storage-illustrative-card.avif",
-  "/platform/proof-of-reserves": "/images/generated/platform/proof-of-reserves-reconciliation-demo-illustrative-card.avif",
-  "/platform/digital-asset-passports": "/images/generated/platform/digital-asset-passport-interface-demo-illustrative-card.avif",
-  "/platform/tokenization": "/images/generated/platform/tokenization-control-architecture-illustrative-card.avif",
-  "/platform/redemption": "/images/generated/platform/physical-redemption-logistics-workflow-illustrative-card.avif",
-  "/portal/redemption": "/images/generated/platform/physical-redemption-logistics-workflow-illustrative-card.avif",
-  "/industrial-buyers": "/images/generated/enterprise/industrial-buyer-material-review-illustrative-card.avif",
-  "/asset-owners": "/images/generated/enterprise/asset-owner-onboarding-inspection-illustrative-card.avif",
-  "/enterprise": "/images/generated/enterprise/technology-licensing-white-label-illustrative-card.avif",
-  "/enterprise/tokenization": "/images/generated/platform/tokenization-control-architecture-illustrative-card.avif",
-  "/enterprise/licensing": "/images/generated/enterprise/technology-licensing-white-label-illustrative-card.avif",
+  "/about": "/images/generated/home/reservechain-home-industrial-rwa-hero",
+  "/governance": "/images/generated/platform/asset-verification-chain-of-evidence-illustrative",
+  "/platform/how-it-works": "/images/generated/platform/asset-verification-chain-of-evidence-illustrative",
+  "/platform/infrastructure": "/images/generated/enterprise/enterprise-rwa-infrastructure-illustrative",
+  "/platform/technology": "/images/generated/platform/tokenization-control-architecture-illustrative",
+  "/platform/security": "/images/generated/editorial/security-access-control-illustrative",
+  "/platform/verification": "/images/generated/platform/laboratory-inspection-materials-analysis-illustrative",
+  "/platform/custody": "/images/generated/platform/secure-custody-segregated-storage-illustrative",
+  "/platform/proof-of-reserves": "/images/generated/platform/proof-of-reserves-reconciliation-demo-illustrative",
+  "/platform/digital-asset-passports": "/images/generated/platform/digital-asset-passport-interface-demo-illustrative",
+  "/platform/tokenization": "/images/generated/platform/tokenization-control-architecture-illustrative",
+  "/platform/redemption": "/images/generated/platform/physical-redemption-logistics-workflow-illustrative",
+  "/portal/redemption": "/images/generated/platform/physical-redemption-logistics-workflow-illustrative",
+  "/participation": "/images/generated/enterprise/asset-owner-onboarding-inspection-illustrative",
+  "/participation/overview": "/images/generated/hero-archetypes/platform-dashboard-hero",
+  "/participation/acquisition-process": "/images/generated/platform/tokenization-control-architecture-illustrative",
+  "/participation/discount-methodology": "/images/generated/hero-archetypes/document-governance-hero",
+  "/participation/eligibility": "/images/generated/editorial/eligibility-review-workflow-illustrative",
+  "/participation/restricted-jurisdictions": "/images/generated/editorial/jurisdiction-policy-gates-illustrative",
+  "/industrial-buyers": "/images/generated/platform/laboratory-inspection-materials-analysis-illustrative",
+  "/asset-owners": "/images/generated/platform/asset-verification-chain-of-evidence-illustrative",
+  "/enterprise": "/images/generated/enterprise/technology-licensing-white-label-illustrative",
+  "/enterprise/tokenization": "/images/generated/platform/tokenization-control-architecture-illustrative",
+  "/enterprise/licensing": "/images/generated/enterprise/enterprise-rwa-infrastructure-illustrative",
+  "/strategy/future-of-rwa": "/images/generated/home/reservechain-home-industrial-rwa-hero",
+  "/legal/anti-fraud": "/images/generated/editorial/anti-fraud-channel-verification-illustrative",
+  "/legal/privacy": "/images/generated/editorial/security-access-control-illustrative",
+  "/legal/risk-disclosure": "/images/generated/editorial/jurisdiction-policy-gates-illustrative",
 };
 
 function patternFor(page: PageDefinition): string {
@@ -83,21 +92,22 @@ function supportingMedia(page: PageDefinition, image: PageImage): string {
   if (routeMedia) return routeMedia;
 
   if (page.kind === "legal" || page.kind === "resource" || page.kind === "support") {
-    return "/images/generated/hero-archetypes/document-governance-hero-card.avif";
+    return "/images/generated/hero-archetypes/document-governance-hero";
   }
   if (page.kind === "participation") {
-    return "/images/generated/enterprise/asset-owner-onboarding-inspection-illustrative-card.avif";
+    return "/images/generated/enterprise/asset-owner-onboarding-inspection-illustrative";
   }
   if (page.kind === "asset") {
-    return "/images/generated/home/reservechain-home-industrial-rwa-hero-card.avif";
+    return "/images/generated/home/reservechain-home-industrial-rwa-hero";
   }
 
-  return image.src.replace("-wide.avif", "-card.avif");
+  return image.src.replace("-wide.avif", "");
 }
 
 export function PageOverviewPanel({ page, image }: PageOverviewPanelProps) {
   const [intro, ...details] = page.sections;
   const icons = ICONS_BY_KIND[page.kind] ?? ICONS_BY_KIND.company!;
+  const mediaStem = supportingMedia(page, image);
 
   return (
     <section
@@ -121,13 +131,16 @@ export function PageOverviewPanel({ page, image }: PageOverviewPanelProps) {
           </header>
 
           <figure className="page-overview__media">
-            <img
-              src={supportingMedia(page, image)}
-              alt=""
-              width="1000"
-              height="1250"
-              loading="lazy"
-            />
+            <picture>
+              <source type="image/avif" srcSet={`${mediaStem}-wide.avif`} />
+              <img
+                src={`${mediaStem}-wide.webp`}
+                alt=""
+                width="1600"
+                height="900"
+                loading="lazy"
+              />
+            </picture>
             <figcaption>
               Illustrative context only · not operational evidence or an approved record.
             </figcaption>

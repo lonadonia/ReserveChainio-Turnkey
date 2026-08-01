@@ -1,4 +1,3 @@
-/* eslint-disable @next/next/no-img-element -- Media cards use local optimized AVIF assets. */
 import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 import {
@@ -251,21 +250,6 @@ const enterpriseSteps: readonly CompactItem[] = [
   },
 ];
 
-const enterpriseMedia = [
-  {
-    title: "Asset onboarding",
-    image: "/images/generated/enterprise/asset-owner-onboarding-inspection-illustrative-card.avif",
-  },
-  {
-    title: "Industrial review",
-    image: "/images/generated/enterprise/industrial-buyer-material-review-illustrative-card.avif",
-  },
-  {
-    title: "Modular infrastructure",
-    image: "/images/generated/enterprise/technology-licensing-white-label-illustrative-card.avif",
-  },
-] as const;
-
 function EnterpriseModule() {
   return (
     <section className="section reference-module surface-band">
@@ -276,17 +260,6 @@ function EnterpriseModule() {
           description="The interface borrows the reference journey structure without promising onboarding, deployment, issuance or a commercial outcome."
         />
         <CompactGrid items={enterpriseSteps} />
-        <div className="reference-media-row">
-          {enterpriseMedia.map((item) => (
-            <figure key={item.title}>
-              <img src={item.image} alt={`Illustrative ${item.title.toLowerCase()} context`} width="1000" height="1250" loading="lazy" />
-              <figcaption>
-                <strong>{item.title}</strong>
-                <span>Illustrative context · scope remains subject to review.</span>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
       </div>
     </section>
   );

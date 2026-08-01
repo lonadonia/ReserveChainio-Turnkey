@@ -12,6 +12,7 @@ import {
 
 import { AuditTimeline } from "@/components/ui/AuditTimeline";
 import { CtaBlock } from "@/components/ui/CtaBlock";
+import { PageMediaStory } from "@/components/ui/PageMediaStory";
 import { DemoDataBanner } from "@/components/ui/DemoDataBanner";
 import { DisclosurePanel } from "@/components/ui/DisclosurePanel";
 import { DocumentCard } from "@/components/ui/DocumentCard";
@@ -490,6 +491,8 @@ export function AssetProgramPage({
           </section>
         </div>
       </div>
+
+      <PageMediaStory page={page} />
 
       <section className="section-compact asset-program-page__cta">
         <div className="container">

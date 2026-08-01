@@ -329,6 +329,38 @@ All assets are illustrative concepts. Responsive crops and AVIF/WebP derivatives
 were created with `scripts/process_generated_images.py` using right-weighted crop
 anchors so the subject survives mobile layouts.
 
+## Reference-refresh supporting imagery — 2026-08-01
+
+Six additional full-bleed scenes were generated with the OpenAI built-in
+`imagegen` tool. The client screenshots in
+`references/reservechain-pages/ReserveChain Website` were used only to match the
+dark institutional palette, copper accents, composition and visual rhythm. No
+embedded copy, logos, certificates, people, values, identifiers, approval states
+or operational claims were extracted from the screenshots.
+
+| Asset | Final prompt summary | Source | Public delivery |
+|---|---|---|---|
+| `security-access-control-illustrative` | Abstract shield and hardware-key access-control scene in dark navy, graphite and copper; no text, identity data or live security claim. | `source-assets/generated/security-access-control-illustrative-source.png` | `/images/generated/editorial/security-access-control-illustrative-{wide|card|square|mobile|original}.{avif|webp}` |
+| `eligibility-review-workflow-illustrative` | Blank checklist, document holder, review tray and neutral shield; no personal data, approval or entitlement. | `source-assets/generated/eligibility-review-workflow-illustrative-source.png` | `/images/generated/editorial/eligibility-review-workflow-illustrative-{wide|card|square|mobile|original}.{avif|webp}` |
+| `jurisdiction-policy-gates-illustrative` | Abstract globe, neutral policy gates and unreadable rules matrix; no named country, availability map or eligibility status. | `source-assets/generated/jurisdiction-policy-gates-illustrative-source.png` | `/images/generated/editorial/jurisdiction-policy-gates-illustrative-{wide|card|square|mobile|original}.{avif|webp}` |
+| `anti-fraud-channel-verification-illustrative` | Sealed communication, magnifier and hardware-token cues; no real message, URL, email address or cryptocurrency motif. | `source-assets/generated/anti-fraud-channel-verification-illustrative-source.png` | `/images/generated/editorial/anti-fraud-channel-verification-illustrative-{wide|card|square|mobile|original}.{avif|webp}` |
+| `copper-industrial-applications-illustrative` | Copper-colored powder with neutral additive, thermal and conductive cues; no specification, certificate or performance claim. | `source-assets/generated/copper-industrial-applications-illustrative-source.png` | `/images/generated/copper/copper-industrial-applications-illustrative-{wide|card|square|mobile|original}.{avif|webp}` |
+| `nickel-industrial-applications-illustrative` | Fine wire spool with neutral sensor, mesh and microelectronic cues; no diameter, composition or supported-use claim. | `source-assets/generated/nickel-industrial-applications-illustrative-source.png` | `/images/generated/nickel/nickel-industrial-applications-illustrative-{wide|card|square|mobile|original}.{avif|webp}` |
+
+Generation workspace:
+`C:\Users\Admin\.codex\generated_images\019fb9d1-3020-7ef3-8a24-6fd96b286853`.
+The built-in tool was used directly; no image-generation CLI was used. The
+scenes were intentionally composed as opaque, full-bleed panels, so background
+removal or transparency was neither needed nor applied. Responsive derivatives
+were generated with `scripts/process_generated_images.py`; the complete
+machine-readable inventory is in
+`public/images/generated/reference-refresh-manifest.json`.
+
+All six scenes are illustrative context only. They must not be treated as
+evidence of security controls, eligibility, jurisdictional availability,
+approved communications, material specifications, qualifications, ownership,
+inventory, verification, custody or an operating program.
+
 ## Implementation rules
 
 - Keep a persistent, visible `ILLUSTRATIVE` or `FUTURE CATEGORY / PRE-LAUNCH` label next to generated imagery. Alt text alone is insufficient.

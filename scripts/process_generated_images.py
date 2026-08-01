@@ -37,6 +37,12 @@ ANCHORS = {
     "asset-owner-onboarding-inspection-illustrative": (0.60, 0.52),
     "industrial-buyer-material-review-illustrative": (0.58, 0.52),
     "technology-licensing-white-label-illustrative": (0.60, 0.52),
+    "security-access-control-illustrative": (0.70, 0.50),
+    "eligibility-review-workflow-illustrative": (0.69, 0.54),
+    "jurisdiction-policy-gates-illustrative": (0.70, 0.50),
+    "anti-fraud-channel-verification-illustrative": (0.68, 0.52),
+    "copper-industrial-applications-illustrative": (0.67, 0.54),
+    "nickel-industrial-applications-illustrative": (0.68, 0.52),
 }
 
 

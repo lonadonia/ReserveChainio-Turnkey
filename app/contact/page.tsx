@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { DisclosurePanel } from "@/components/ui/DisclosurePanel";
 import { PageHero } from "@/components/ui/PageHero";
+import { PageMediaStory } from "@/components/ui/PageMediaStory";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import {
   getPageDefinition,
@@ -77,6 +78,8 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
+
+      <PageMediaStory page={page} />
 
       <section className="section-compact surface-band">
         <div className="container-narrow">

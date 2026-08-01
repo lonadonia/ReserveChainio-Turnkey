@@ -23,6 +23,7 @@ import { DisclosurePanel } from "@/components/ui/DisclosurePanel";
 import { DocumentCard } from "@/components/ui/DocumentCard";
 import { Lifecycle } from "@/components/ui/Lifecycle";
 import { PageHero } from "@/components/ui/PageHero";
+import { PageMediaStory } from "@/components/ui/PageMediaStory";
 import { PageOverviewPanel } from "@/components/ui/PageOverviewPanel";
 import { ProgramCard } from "@/components/ui/ProgramCard";
 import { ReserveSnapshot } from "@/components/ui/ReserveSnapshot";
@@ -619,6 +620,8 @@ export function GenericPage({
       <PageOverviewPanel image={image} page={page} />
 
       <GenericModules page={page} />
+
+      <PageMediaStory page={page} />
 
       <ReferenceFamilyModule page={page} />
 

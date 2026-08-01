@@ -1,0 +1,92 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedOn": "2026-08-01",
+  "description": "Provenance and responsive-delivery inventory for the six reference-refresh supporting scenes.",
+  "assetCount": 6,
+  "generation": {
+    "method": "OpenAI built-in imagegen",
+    "cliUsed": false,
+    "toolWorkingDirectory": "C:\\Users\\Admin\\.codex\\generated_images\\019fb9d1-3020-7ef3-8a24-6fd96b286853",
+    "toolWorkingDirectoryIsDeploymentDependency": false,
+    "authoritativeSourceRoot": "source-assets/generated",
+    "publicDeliveryRoot": "public/images/generated",
+    "derivativeProcessor": "scripts/process_generated_images.py"
+  },
+  "referencePolicy": {
+    "root": "references/reservechain-pages/ReserveChain Website",
+    "usage": "The client screenshots informed composition, palette and visual hierarchy only.",
+    "excluded": "No screenshot text, logos, certificates, people, identifiers, values, approval states or operational claims were extracted into these assets."
+  },
+  "deliveryContract": {
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "variants": [
+      "wide",
+      "card",
+      "square",
+      "mobile",
+      "original"
+    ],
+    "expectedDerivativesPerAsset": 10,
+    "backgroundTreatment": "Opaque, full-bleed editorial panels; transparency and background removal were not required."
+  },
+  "assets": [
+    {
+      "id": "security-access-control-illustrative",
+      "category": "editorial",
+      "promptSummary": "Dark navy, graphite and copper access-control scene with an abstract shield and a hardware-key cue; no text, logos, identity records or live security claims.",
+      "source": "source-assets/generated/security-access-control-illustrative-source.png",
+      "publicStem": "/images/generated/editorial/security-access-control-illustrative",
+      "safeUse": "Illustrative access-control context only; not evidence of a deployed security control."
+    },
+    {
+      "id": "eligibility-review-workflow-illustrative",
+      "category": "editorial",
+      "promptSummary": "Blank checklist, document holder, review tray and neutral shield arranged as a staged eligibility-review concept; no personal data or approval outcome.",
+      "source": "source-assets/generated/eligibility-review-workflow-illustrative-source.png",
+      "publicStem": "/images/generated/editorial/eligibility-review-workflow-illustrative",
+      "safeUse": "Illustrative review context only; not an approved record or participation decision."
+    },
+    {
+      "id": "jurisdiction-policy-gates-illustrative",
+      "category": "editorial",
+      "promptSummary": "Abstract dark globe, neutral policy gates and an unreadable rule matrix; no named countries, availability map or jurisdiction status.",
+      "source": "source-assets/generated/jurisdiction-policy-gates-illustrative-source.png",
+      "publicStem": "/images/generated/editorial/jurisdiction-policy-gates-illustrative",
+      "safeUse": "Illustrative policy-gate context only; not a geographic availability or eligibility claim."
+    },
+    {
+      "id": "anti-fraud-channel-verification-illustrative",
+      "category": "editorial",
+      "promptSummary": "Sealed communication, magnifier and hardware-token cues for trusted-channel verification; no real message, URL, email address or cryptocurrency motif.",
+      "source": "source-assets/generated/anti-fraud-channel-verification-illustrative-source.png",
+      "publicStem": "/images/generated/editorial/anti-fraud-channel-verification-illustrative",
+      "safeUse": "Illustrative communication-safety context only; not proof of a live channel or security result."
+    },
+    {
+      "id": "copper-industrial-applications-illustrative",
+      "category": "copper",
+      "promptSummary": "Copper-colored powder with neutral additive-manufacturing, thermal and conductive application cues; no specifications, certifications or production claim.",
+      "source": "source-assets/generated/copper-industrial-applications-illustrative-source.png",
+      "publicStem": "/images/generated/copper/copper-industrial-applications-illustrative",
+      "safeUse": "Illustrative application context only; not evidence of material performance, qualification or use."
+    },
+    {
+      "id": "nickel-industrial-applications-illustrative",
+      "category": "nickel",
+      "promptSummary": "Fine wire spool with neutral sensor, mesh and microelectronic context cues; no diameter, composition, certifications or supported-use claim.",
+      "source": "source-assets/generated/nickel-industrial-applications-illustrative-source.png",
+      "publicStem": "/images/generated/nickel/nickel-industrial-applications-illustrative",
+      "safeUse": "Illustrative application context only; not evidence of a specification, qualification or industrial use."
+    }
+  ],
+  "verification": {
+    "sourcePngCount": 6,
+    "publicPngMasterCount": 6,
+    "webpDerivativeCount": 30,
+    "avifDerivativeCount": 30,
+    "allExpectedDerivativesPresent": true
+  }
+}

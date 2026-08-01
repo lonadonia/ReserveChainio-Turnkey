@@ -25,7 +25,8 @@
     "check:worker": "node scripts/check-worker-preview.mjs",
     "qa": "node node_modules/typescript/bin/tsc --noEmit && node node_modules/eslint/bin/eslint.js . --max-warnings=0 && node node_modules/vitest/vitest.mjs run && node scripts/check-routes.mjs && node scripts/check-claims.mjs && node node_modules/next/dist/bin/next build",
     "images:generated": "python scripts/process_generated_images.py",
-    "images:brand": "python scripts/prepare_brand_assets.py"
+    "images:brand": "python scripts/prepare_brand_assets.py",
+    "showcase:capture": "node scripts/capture-showcase.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",

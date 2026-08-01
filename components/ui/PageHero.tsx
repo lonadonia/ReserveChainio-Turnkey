@@ -25,6 +25,8 @@ function splitHeroTitle(title: string): readonly [string, string | null] {
 export function PageHero({ page, image }: PageHeroProps) {
   const [title, accent] = splitHeroTitle(page.heroTitle);
   const railItems = page.sections.slice(0, 5);
+  const mobileWebp = image.mobileSrc.replace(/\.avif$/i, ".webp");
+  const desktopWebp = image.src.replace(/\.avif$/i, ".webp");
 
   return (
     <>
@@ -36,9 +38,19 @@ export function PageHero({ page, image }: PageHeroProps) {
       >
         <figure className="page-hero__media">
           <picture>
-            <source media="(max-width: 640px)" srcSet={image.mobileSrc} />
+            <source
+              media="(max-width: 640px)"
+              type="image/avif"
+              srcSet={image.mobileSrc}
+            />
+            <source
+              media="(max-width: 640px)"
+              type="image/webp"
+              srcSet={mobileWebp}
+            />
+            <source type="image/avif" srcSet={image.src} />
             <img
-              src={image.src}
+              src={desktopWebp}
               alt={image.alt}
               width="1920"
               height="1080"

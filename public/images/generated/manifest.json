@@ -1,8 +1,11 @@
 {
   "schemaVersion": "1.0.0",
   "generatedOn": "2026-07-29",
-  "description": "Machine-readable provenance and delivery inventory for ReserveChain generated imagery.",
+  "description": "Machine-readable provenance and delivery inventory for the base ReserveChain generated imagery. Later reference-refresh imagery is cataloged in the supplemental manifest listed below.",
   "assetCount": 20,
+  "supplementalManifests": [
+    "reference-refresh-manifest.json"
+  ],
   "generation": {
     "method": "OpenAI built-in imagegen",
     "toolWorkingDirectory": "C:\\Users\\Admin\\.codex\\generated_images\\019faee7-f425-7b83-bd8f-3e583a922822",
